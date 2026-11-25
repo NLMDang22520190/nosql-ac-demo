@@ -21,10 +21,21 @@ const grant: Rule = {
 }
 
 describe('decide on a tree', () => {
-  it('default deny when no rule', () => {
+  it('AC3 no matching rule gives outcome not-granted', () => {
     const d = decide(space, [], AN, 'read', BAOCAO)
     expect(d.allowed).toBe(false)
-    expect(d.outcome).toBe('default-deny')
+    expect(d.outcome).toBe('not-granted')
+    expect(d.matched).toEqual([])
+    expect(d.trace.length).toBeGreaterThan(0)
+  })
+  it('AC3 a matching rule gives outcome allow', () => {
+    const d = decide(space, [grant], AN, 'read', BAOCAO)
+    expect(d.allowed).toBe(true)
+    expect(d.outcome).toBe('allow')
+    expect(d.matched.every((x) => x.permission === 'allow')).toBe(true)
+  })
+  it('AC3 a rule that matches the nodes but not the action stays not-granted', () => {
+    expect(decide(space, [grant], AN, 'write', BAOCAO).outcome).toBe('not-granted')
   })
   it('one node on each side is enough, rights inherit to descendants', () => {
     expect(decide(space, [grant], AN, 'read', BAOCAO).allowed).toBe(true)
@@ -46,27 +57,9 @@ describe('decide on a tree', () => {
     const two: Rule = { ...grant, subjectAttrs: [grant.subjectAttrs[0], 'CongTyA/nhanvien/phong_NhanSu'] }
     expect(decide(space, [two], AN, 'read', BAOCAO).allowed).toBe(false)
   })
-  it('deny wins over allow, even from a more specific allow', () => {
-    const deny: Rule = {
-      id: 'R2', subjectAttrs: ['CongTyA/nhanvien'], objectLeaf: BAOCAO, objectAttrs: [],
-      actions: ['read'], permission: 'deny',
-    }
-    const d = decide(space, [grant, deny], AN, 'read', BAOCAO)
-    expect(d.allowed).toBe(false)
-    expect(d.outcome).toBe('deny')
-    expect(d.matched.map((x) => x.ruleId).sort()).toEqual(['R1', 'R2'])
-    expect(decide(space, [grant, deny], AN, 'read', BAOCAO_HCM).allowed).toBe(true)
-  })
   it('wildcard action * covers all actions', () => {
     const all: Rule = { ...grant, actions: ['*'] }
     expect(decide(space, [all], AN, 'delete', BAOCAO).allowed).toBe(true)
-  })
-  it('condition gates the rule using the request context', () => {
-    const c: Rule = { ...grant, condition: 'gio >= 8 and gio <= 17' }
-    expect(decide(space, [c], AN, 'read', BAOCAO, { gio: 9 }).allowed).toBe(true)
-    expect(decide(space, [c], AN, 'read', BAOCAO, { gio: 22 }).allowed).toBe(false)
-    const d = decide(space, [c], AN, 'read', BAOCAO, { gio: 22 })
-    expect(d.trace.join(' ')).toMatch(/R1/)
   })
   it('trace explains the decision in plain text', () => {
     const d = decide(space, [grant], AN, 'read', BAOCAO)
@@ -79,6 +72,37 @@ describe('decide on a tree', () => {
     expect(s).toContain('bophan_TaiChinh')
     expect(s).toMatch(/đọc/)
     expect(s).toMatch(/cho phép|được/i)
+  })
+})
+
+describe('AC1 rule.database (tuple element of 3.2.2)', () => {
+  const root = m.rootId
+  it('treeSpace exposes the root id used for database matching', () => {
+    expect(root).toBe('CongTyA')
+    expect(space.rootId).toBe(root)
+  })
+  it('matches when database equals the tree root id', () => {
+    const r: Rule = { ...grant, database: root }
+    expect(decide(space, [r], AN, 'read', BAOCAO).outcome).toBe('allow')
+  })
+  it('does not match another database', () => {
+    const r: Rule = { ...grant, database: 'CongTyB' }
+    const d = decide(space, [r], AN, 'read', BAOCAO)
+    expect(d.outcome).toBe('not-granted')
+    expect(d.matched).toEqual([])
+  })
+  it('omitted database matches any tree', () => {
+    expect(grant.database).toBeUndefined()
+    expect(decide(space, [grant], AN, 'read', BAOCAO).outcome).toBe('allow')
+  })
+  it('database is matched per rule, other rules still apply', () => {
+    const wrong: Rule = { ...grant, id: 'R9', database: 'CongTyB' }
+    const d = decide(space, [wrong, grant], AN, 'read', BAOCAO)
+    expect(d.matched.map((x) => x.ruleId)).toEqual(['R1'])
+  })
+  it('describeRule mentions the database only when set', () => {
+    expect(describeRule(m, { ...grant, database: root })).toContain('CongTyA')
+    expect(describeRule(m, grant)).not.toContain('CongTyA')
   })
 })
 
@@ -98,18 +122,32 @@ describe('decide on a graph', () => {
     expect(decide(gs, edgeRules, 'Chi', 'read', 'baocao_Q3.pdf').allowed).toBe(false)
     expect(decide(gs, edgeRules, 'An', 'write', 'baocao_Q3.pdf').allowed).toBe(false)
   })
+  it('AC5 only can read|write|delete edges become rules, all allow', () => {
+    const g3 = buildGraph({
+      ...GRAPH,
+      edges: [
+        ...GRAPH.edges,
+        { from: 'An', to: 'baocao_Q3.pdf', label: 'can write' },
+        { from: 'Chi', to: 'baocao_Q3.pdf', label: 'can delete' },
+        { from: 'An', to: 'BoPhanTaiChinh', label: 'cannot read' },
+      ],
+    })
+    const rules = graphEdgeRules(g3)
+    expect(rules.every((r) => r.permission === 'allow')).toBe(true)
+    expect(rules.map((r) => r.actions[0]).sort()).toEqual(['delete', 'read', 'write'])
+    expect(rules.some((r) => /cannot/.test(r.id))).toBe(false)
+  })
+  it('AC5 edges carry no deny field', () => {
+    const g3 = buildGraph({ ...GRAPH, edges: [...GRAPH.edges, { from: 'An', to: 'baocao_Q3.pdf', label: 'cannot read' }] })
+    for (const e of g3.edges) expect('deny' in e).toBe(false)
+    expect(g3.edges.find((e) => e.label === 'cannot read')?.action).toBeUndefined()
+  })
   it('explicit attribute-chain rules work on graphs', () => {
     const r: Rule = {
       id: 'G1', subjectAttrs: ['NhomKiemToan'], objectAttrs: ['BoPhanTaiChinh'],
       actions: ['read'], permission: 'allow',
     }
     expect(decide(gs, [...edgeRules, r], 'Chi', 'read', 'baocao_Q3.pdf').allowed).toBe(true)
-  })
-  it('a cannot-edge denies and wins', () => {
-    const g2 = buildGraph({ ...GRAPH, edges: [...GRAPH.edges, { from: 'An', to: 'baocao_Q3.pdf', label: 'cannot read' }] })
-    const d = decide(graphSpace(g2), graphEdgeRules(g2), 'An', 'read', 'baocao_Q3.pdf')
-    expect(d.allowed).toBe(false)
-    expect(d.outcome).toBe('deny')
   })
   it('terminates on cycles', () => {
     const cyc = buildGraph({

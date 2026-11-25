@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { buildTree, buildGraph, ancestorsOrSelf } from '../src/core/build'
+import { buildTree, buildGraph, ancestorsOrSelf, LEVEL_NAMES } from '../src/core/build'
 import { DOC, KV, WC, GRAPH } from './fixtures'
 
 describe('buildTree document', () => {
@@ -51,8 +51,15 @@ describe('buildTree other kinds', () => {
     const m = buildTree(WC, 'wide-column')
     expect(m.nodes['CongTyA/nhanvien'].levelName).toBe('Column family')
     expect(m.nodes['CongTyA/nhanvien/phong_KeToan'].levelName).toBe('Row')
-    expect(m.nodes['CongTyA/nhanvien/phong_KeToan/nhom_thue'].levelName).toBe('Column')
+    expect(m.nodes['CongTyA/nhanvien/phong_KeToan/nhom_thue'].levelName).toBe('Column ID')
     expect(m.nodes['CongTyA/nhanvien/phong_KeToan/nhom_thue/An'].level).toBe(5)
+  })
+  it('AC6 wide-column level names follow the paper', () => {
+    expect(LEVEL_NAMES['wide-column']).toEqual(['Database', 'Column family', 'Row', 'Column ID', 'Value'])
+    const m = buildTree(WC, 'wide-column')
+    const l4 = Object.values(m.nodes).filter((n) => n.level === 4)
+    expect(l4.length).toBeGreaterThan(0)
+    expect(l4.every((n) => n.levelName === 'Column ID')).toBe(true)
   })
   it('merges data deeper than level 5 and warns', () => {
     const deep = { D: { c: [{ _id: 'd1', f: { x: { y: 1 } } }] } }

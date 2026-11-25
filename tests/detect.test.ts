@@ -18,6 +18,9 @@ describe('detectKind', () => {
   it('wide-column: scalars sit at depth 4 (db>cf>row>column>value)', () => {
     expect(detectKind(WC).kind).toBe('wide-column')
   })
+  it('AC6 wide-column evidence uses the paper level name Column ID', () => {
+    expect(detectKind(WC).evidence.join(' ')).toContain('Column ID')
+  })
   it('unknown for non-object input', () => {
     expect(detectKind(42).kind).toBe('unknown')
     expect(detectKind([1, 2]).kind).toBe('unknown')
