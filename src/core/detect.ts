@@ -43,6 +43,6 @@ export function detectKind(data: unknown): Detection {
     evidence.push('Giá trị nằm ngay dưới khóa của bảng (không có tầng hàng/cột): Database > Table > Key > Value.')
     return { kind: 'key-value', evidence }
   }
-  evidence.push('Giá trị nằm sau 2 tầng khóa lồng nhau (hàng rồi cột): Database > Column family > Row > Column > Value.')
+  evidence.push('Giá trị nằm sau 2 tầng khóa lồng nhau (hàng rồi cột): Database > Column family > Row > Column ID > Value.')
   return { kind: 'wide-column', evidence }
 }

@@ -10,10 +10,10 @@ const W = 156
 const H = 36
 const PAD = 40
 
-const TYPE_ORDER = ['user', 'group', 'org', 'file']
-const TYPE_VI: Record<string, string> = { user: 'người dùng', group: 'nhóm', org: 'đơn vị', file: 'tệp' }
-const TYPE_FILL: Record<string, string> = { user: '#E3E9F5', group: '#E9E4F3', org: '#DDEEEA', file: '#F6E9D6' }
-const TYPE_STROKE: Record<string, string> = { user: '#3B4F7A', group: '#5E4B8B', org: '#2F6F62', file: '#9A6A22' }
+const TYPE_ORDER = ['user', 'group', 'org', 'file', 'role', 'rp', 'rm', 'rc']
+const TYPE_VI: Record<string, string> = { user: 'người dùng', group: 'nhóm', org: 'đơn vị', file: 'tệp', role: 'vai trò', rp: 'nhà cung cấp tài nguyên', rm: 'bộ quản lý tài nguyên', rc: 'bên tiêu thụ' }
+const TYPE_FILL: Record<string, string> = { user: '#E3E9F5', group: '#E9E4F3', org: '#DDEEEA', file: '#F6E9D6', role: '#F7DDE6', rp: '#DCEBF7', rm: '#E8E2F5', rc: '#F6EBD2' }
+const TYPE_STROKE: Record<string, string> = { user: '#3B4F7A', group: '#5E4B8B', org: '#2F6F62', file: '#9A6A22', role: '#A33A63', rp: '#2B6A9E', rm: '#5E4B8B', rc: '#8A6A18' }
 
 interface Props {
   graph: GraphModel
@@ -73,7 +73,7 @@ export function GraphView({ graph, marks, selected = [], focus, onSelect, visibl
     <ZoomPane width={layout.w} height={layout.h} label="Đồ thị có hướng" resetKey={graph}>
       <>
         <defs>
-          {['#8A96AB', '#2447D0', '#D9650B', '#0E9F6E', '#C8302A'].map((c) => (
+          {['#8A96AB', '#2447D0', '#D9650B', '#0E9F6E'].map((c) => (
             <marker key={c} id={'ar' + c.slice(1)} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill={c} />
             </marker>
@@ -86,7 +86,7 @@ export function GraphView({ graph, marks, selected = [], focus, onSelect, visibl
           const cb = layout.col[e.to]
           const k = edgeKey(e.from, e.to)
           const hl = marks?.edges[k]
-          const color = hl ?? (e.action ? (e.deny ? '#C8302A' : '#0E9F6E') : '#8A96AB')
+          const color = hl ?? (e.action ? '#0E9F6E' : '#8A96AB')
           const hidden = visible && !visible.edges.has(k)
           let d: string
           let lx: number
@@ -126,7 +126,7 @@ export function GraphView({ graph, marks, selected = [], focus, onSelect, visibl
           const isSel = selected.includes(n.id)
           const ring = isSel ? '#17202E' : focus === n.id ? '#F2B01E' : mk?.ring
           const hidden = visible && !visible.nodes.has(n.id)
-          const rx = t === 'user' ? H / 2 : t === 'org' ? 3 : t === 'group' ? 12 : 2
+          const rx = t === 'user' || t === 'rc' ? H / 2 : t === 'org' || t === 'rp' ? 3 : t === 'group' || t === 'rm' ? 12 : t === 'role' ? 10 : 2
           return (
             <g key={n.id} transform={`translate(${p.x},${p.y})`} onClick={() => onSelect?.(n.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect?.(n.id) } }} tabIndex={onSelect ? 0 : undefined} role={onSelect ? 'button' : undefined} aria-label={`${TYPE_VI[t] ?? 'nút'}: ${n.id}`} style={{ cursor: onSelect ? 'pointer' : 'default' }} opacity={hidden ? 0.15 : 1} data-node={n.id}>
               <title>{`${n.id}${n.type ? ' (' + (TYPE_VI[n.type] ?? n.type) + ')' : ''}`}</title>

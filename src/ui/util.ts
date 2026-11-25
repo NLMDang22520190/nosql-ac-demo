@@ -1,5 +1,4 @@
 import type { Dataset } from '../core/dataset'
-import type { Ctx } from '../core/condition'
 
 /** Tên đầy đủ để người dùng chọn: đường đi bỏ tên database. */
 export function nodeLabel(ds: Dataset, id: string): string {
@@ -12,16 +11,6 @@ export function nodeLabel(ds: Dataset, id: string): string {
 }
 
 export const shortLabel = (ds: Dataset, id: string) => ds.tree?.nodes[id]?.label ?? id
-
-/** "gio=9, mucdo=2" -> { gio: 9, mucdo: 2 } */
-export function parseCtx(text: string): Ctx {
-  const out: Ctx = {}
-  for (const part of text.split(/[,;\s]+/)) {
-    const m = /^([A-Za-z_]\w*)=(-?\d+(?:\.\d+)?)$/.exec(part)
-    if (m) out[m[1]] = Number(m[2])
-  }
-  return out
-}
 
 export const pretty = (v: unknown) => JSON.stringify(v, null, 2)
 export const ACTIONS = [

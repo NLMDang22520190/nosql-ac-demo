@@ -3,7 +3,7 @@ import type { BuildStep, GEdge, GNode, GraphModel, JsonPath, TNode, TreeKind, Tr
 // Mô hình cây của NIST IR 8504, mục 3.1 / Fig. 5: tối đa 5 tầng (key-value: 4 tầng).
 export const LEVEL_NAMES: Record<TreeKind, string[]> = {
   'key-value': ['Database', 'Table', 'Key', 'Value'],
-  'wide-column': ['Database', 'Column family', 'Row', 'Column', 'Value'],
+  'wide-column': ['Database', 'Column family', 'Row', 'Column ID', 'Value'],
   document: ['Database', 'Collection', 'Document', 'Field', 'Value'],
 }
 
@@ -96,7 +96,7 @@ export function ancestorsOrSelf(m: TreeModel, id: string): string[] {
   return out
 }
 
-const ACTION_EDGE = /^(can|cannot)\s+(read|write|delete)$/i
+const ACTION_EDGE = /^can\s+(read|write|delete)$/i
 
 // Graph, mục 3.1 / Fig. 6: đồ thị có hướng gồm nút và cạnh (thuộc tính bằng chuỗi cạnh/nút: mục 3.2.3, Fig. 9).
 export function buildGraph(data: unknown): GraphModel {
@@ -116,8 +116,7 @@ export function buildGraph(data: unknown): GraphModel {
     const m = ACTION_EDGE.exec(label.trim())
     const edge: GEdge = { from: e.from, to: e.to, label }
     if (m) {
-      edge.action = m[2].toLowerCase() as 'read' | 'write' | 'delete'
-      if (m[1].toLowerCase() === 'cannot') edge.deny = true
+      edge.action = m[1].toLowerCase() as 'read' | 'write' | 'delete'
     }
     edges.push(edge)
     steps.push({ nodeId: `${e.from}->${e.to}`, marker: 'graph-edge', jsonPath: ['edges', i], text: `Tạo cạnh có hướng ${e.from} --${label}--> ${e.to}${edge.action ? ' (cạnh mang quyền ' + edge.action + ')' : ''}` }) // @step:graph-edge

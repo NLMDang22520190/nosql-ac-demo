@@ -4,9 +4,9 @@ import { scanInjection } from '../core/guard'
 import { decide, actionVi } from '../core/rules'
 import type { Action, Rule } from '../core/types'
 import { accessMatrix, whoCan } from '../core/view'
-import { ACTIONS, nodeLabel, parseCtx, shortLabel } from './util'
+import { ACTIONS, nodeLabel, shortLabel } from './util'
 
-export interface AuditEntry { t: string; subject: string; action: Action; object: string; outcome: string; rules: string[]; ctx: string }
+export interface AuditEntry { t: string; subject: string; action: Action; object: string; outcome: string; rules: string[] }
 
 function ActionSeg({ action, setAction }: { action: Action; setAction: (a: Action) => void }) {
   return (
@@ -17,9 +17,8 @@ function ActionSeg({ action, setAction }: { action: Action; setAction: (a: Actio
 }
 
 /** A9: cùng một CSDL, mỗi người dùng thấy một phần khác nhau. */
-export function ViewTab({ ds, rules, user, setUser, action, setAction, ctxText }: { ds: Dataset; rules: Rule[]; user: string; setUser: (s: string) => void; action: Action; setAction: (a: Action) => void; ctxText: string }) {
-  const ctx = parseCtx(ctxText)
-  const ok = (o: string) => decide(ds.space, rules, user, action, o, ctx).allowed
+export function ViewTab({ ds, rules, user, setUser, action, setAction }: { ds: Dataset; rules: Rule[]; user: string; setUser: (s: string) => void; action: Action; setAction: (a: Action) => void }) {
+  const ok = (o: string) => decide(ds.space, rules, user, action, o).allowed
   const renderNode = (id: string, depth = 0): JSX.Element => {
     const m = ds.tree!
     const n = m.nodes[id]
@@ -67,12 +66,11 @@ export function ViewTab({ ds, rules, user, setUser, action, setAction, ctxText }
 }
 
 /** B1 + B2. */
-export function CompareTab({ ds, rules, action, setAction, ctxText }: { ds: Dataset; rules: Rule[]; action: Action; setAction: (a: Action) => void; ctxText: string }) {
-  const ctx = parseCtx(ctxText)
+export function CompareTab({ ds, rules, action, setAction }: { ds: Dataset; rules: Rule[]; action: Action; setAction: (a: Action) => void }) {
   const [obj, setObj] = useState('')
-  const matrix = accessMatrix(ds.space, rules, ds.subjects, ds.objects, action, ctx)
+  const matrix = accessMatrix(ds.space, rules, ds.subjects, ds.objects, action)
   const cell = (s: string, o: string) => matrix.cells.find((c) => c.subject === s && c.object === o)!
-  const who = obj ? whoCan(ds.space, rules, ds.subjects, action, obj, ctx) : null
+  const who = obj ? whoCan(ds.space, rules, ds.subjects, action, obj) : null
   return (
     <div className="stack wide">
       <section>
@@ -94,7 +92,7 @@ export function CompareTab({ ds, rules, action, setAction, ctxText }: { ds: Data
                         {ds.objects.map((o) => {
                           const c = cell(s, o)
                           const v = tuple ? c.tuple : c.db
-                          return <td key={o} className={v ? 'ok' : 'no'}>{v ? 'được' : 'không'}</td>
+                          return <td key={o} className={v ? 'ok' : 'no'}>{v ? 'được' : 'chưa cấp'}</td>
                         })}
                       </tr>
                     ))}
@@ -117,7 +115,7 @@ export function CompareTab({ ds, rules, action, setAction, ctxText }: { ds: Data
         {who && (
           <div className="two">
             <div><h4>Được {actionVi(action)} ({who.allowed.length})</h4><div className="chips">{who.allowed.map((s) => <span key={s} className="chip ok">{shortLabel(ds, s)}</span>)}{!who.allowed.length && <span className="hint">Không ai.</span>}</div></div>
-            <div><h4>Bị từ chối ({who.denied.length})</h4><div className="chips">{who.denied.map((s) => <span key={s} className="chip no">{shortLabel(ds, s)}</span>)}{!who.denied.length && <span className="hint">Không ai.</span>}</div></div>
+            <div><h4>Chưa được cấp ({who.denied.length})</h4><div className="chips">{who.denied.map((s) => <span key={s} className="chip no">{shortLabel(ds, s)}</span>)}{!who.denied.length && <span className="hint">Không ai.</span>}</div></div>
           </div>
         )}
       </section>
@@ -129,7 +127,6 @@ const EXAMPLES = [
   { label: 'Chuỗi $where', text: '{"$where": "sleep(5000)"}' },
   { label: 'Hàm JavaScript', text: 'function(){ return true }' },
   { label: 'Chèn câu lệnh', text: "x'; return true; var y='" },
-  { label: 'Điều kiện hợp lệ', text: 'gio >= 8 and gio <= 17' },
 ]
 
 /** B3 + B4. */
@@ -163,7 +160,7 @@ export function SafetyTab({ audit, clear }: { audit: AuditEntry[]; clear: () => 
           <h3>Nhật ký kiểm tra quyền ({audit.length})</h3>
           <div className="row"><button className="btn small" onClick={exportJson} disabled={!audit.length}>Tải JSON</button><button className="btn small" onClick={clear} disabled={!audit.length}>Xóa nhật ký</button></div>
         </div>
-        <p className="hint">Mục 4.6: hệ thống ghi lại mọi lượt kiểm tra ở tab "Kiểm tra quyền", để truy vết ai đã làm gì và vì sao được hay bị từ chối.</p>
+        <p className="hint">Mục 4.6: hệ thống ghi lại mọi lượt kiểm tra ở tab "Kiểm tra quyền", để truy vết ai đã làm gì và vì sao được phép hay chưa được cấp.</p>
         {audit.length === 0 ? <p className="hint">Chưa có lượt nào. Vào "Kiểm tra quyền" và chạy vài lượt.</p> : (
           <div className="table-scroll">
             <table className="plain dense">
@@ -172,8 +169,8 @@ export function SafetyTab({ audit, clear }: { audit: AuditEntry[]; clear: () => 
                 {[...audit].reverse().map((a, i) => (
                   <tr key={i}>
                     <td>{a.t}</td><td>{a.subject}</td><td>{actionVi(a.action)}</td><td>{a.object}</td>
-                    <td className={a.outcome === 'allow' ? 'ok-text' : 'no-text'}>{a.outcome === 'allow' ? 'Được' : a.outcome === 'deny' ? 'Cấm' : 'Mặc định từ chối'}</td>
-                    <td>{a.rules.join(', ') || '-'}{a.ctx ? ` (${a.ctx})` : ''}</td>
+                    <td className={a.outcome === 'allow' ? 'ok-text' : 'no-text'}>{a.outcome === 'allow' ? 'Được phép' : 'Chưa được cấp'}</td>
+                    <td>{a.rules.join(', ') || '-'}</td>
                   </tr>
                 ))}
               </tbody>

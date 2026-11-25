@@ -1,0 +1,91 @@
+{
+  "id": "federation",
+  "title": "Federation (Phụ lục A, chỉ xem)",
+  "kind": "graph",
+  "description": "Mạng liên kết tài nguyên theo Phụ lục A.2 của bài: nhà cung cấp tài nguyên (RP), bộ quản lý tài nguyên (RM) và bên tiêu thụ (RC). Các cạnh là bộ ba: tin cậy hơn (credential), thay thế (replace), bổ sung (reference), không được mâu thuẫn (mediation). Mẫu này chỉ để xem, chưa có luật.",
+  "data": {
+    "nodes": [
+      {
+        "id": "RP_A",
+        "type": "rp"
+      },
+      {
+        "id": "RP_B",
+        "type": "rp"
+      },
+      {
+        "id": "RP_C",
+        "type": "rp"
+      },
+      {
+        "id": "RP_D",
+        "type": "rp"
+      },
+      {
+        "id": "RM_1",
+        "type": "rm"
+      },
+      {
+        "id": "RM_2",
+        "type": "rm"
+      },
+      {
+        "id": "RC_1",
+        "type": "rc"
+      },
+      {
+        "id": "RC_2",
+        "type": "rc"
+      }
+    ],
+    "edges": [
+      {
+        "from": "RP_A",
+        "to": "RP_B",
+        "label": "credential"
+      },
+      {
+        "from": "RP_D",
+        "to": "RP_B",
+        "label": "replace"
+      },
+      {
+        "from": "RP_A",
+        "to": "RP_C",
+        "label": "reference"
+      },
+      {
+        "from": "RP_A",
+        "to": "RP_D",
+        "label": "reference"
+      },
+      {
+        "from": "RP_C",
+        "to": "RP_B",
+        "label": "mediation"
+      },
+      {
+        "from": "RM_1",
+        "to": "RP_A",
+        "label": "credential"
+      },
+      {
+        "from": "RM_1",
+        "to": "RM_2",
+        "label": "mediation"
+      },
+      {
+        "from": "RC_1",
+        "to": "RM_1",
+        "label": "reference"
+      },
+      {
+        "from": "RC_2",
+        "to": "RM_2",
+        "label": "reference"
+      }
+    ]
+  },
+  "rules": [],
+  "scenarios": []
+}

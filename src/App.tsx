@@ -13,15 +13,15 @@ import { decisionMarksGraph, decisionMarksTree, ruleMarksGraph, ruleMarksTree, t
 import { CompareTab, SafetyTab, ViewTab, type AuditEntry } from './ui/MoreTabs'
 import { emptyDraft, RulesTab, type Draft } from './ui/RulesTab'
 import { TreeView } from './ui/TreeView'
-import { nodeLabel, parseCtx, pretty } from './ui/util'
+import { nodeLabel, pretty } from './ui/util'
 
 type TabId = 'load' | 'tree' | 'explain' | 'rules' | 'check' | 'view' | 'compare' | 'safety'
 const FLOW: { id: TabId; label: string; hint: string }[] = [
-  { id: 'load', label: 'Nạp dữ liệu', hint: 'Mẫu hoặc JSON của bạn, nhận diện loại NoSQL' },
+  { id: 'load', label: 'Nạp dữ liệu', hint: 'Chọn mẫu, nhận diện loại NoSQL' },
   { id: 'tree', label: 'Cây hoặc đồ thị', hint: 'Dữ liệu chia thành tầng như bài báo' },
   { id: 'explain', label: 'Giải thích cách chia', hint: 'Từng bước, kèm JSON và mã nguồn' },
   { id: 'rules', label: 'Luật phân quyền', hint: 'Chọn nút trên hình để tạo luật' },
-  { id: 'check', label: 'Kiểm tra quyền', hint: 'Được hay bị từ chối, và vì sao' },
+  { id: 'check', label: 'Kiểm tra quyền', hint: 'Được phép hay chưa được cấp, và vì sao' },
 ]
 const EXTRA: { id: TabId; label: string }[] = [
   { id: 'view', label: 'Dữ liệu theo người dùng' },
@@ -51,7 +51,6 @@ export function App() {
   const [subject, setSubject] = useState('')
   const [object, setObject] = useState('')
   const [action, setAction] = useState<Action>('read')
-  const [ctxText, setCtxText] = useState('gio=9')
   const [result, setResult] = useState<Decision | null>(null)
   const [audit, setAudit] = useState<AuditEntry[]>([])
   const [viewUser, setViewUser] = useState('')
@@ -117,20 +116,19 @@ export function App() {
     else setFocusId(id)
   }
 
-  const record = (s: string, a: Action, o: string, ctxStr: string) => {
-    const d = decide(ds.space, allRules, s, a, o, parseCtx(ctxStr))
+  const record = (s: string, a: Action, o: string) => {
+    const d = decide(ds.space, allRules, s, a, o)
     setResult(d)
     setAudit((x) => [...x, {
       t: new Date().toLocaleTimeString('vi-VN'), subject: nodeLabel(ds, s), action: a, object: nodeLabel(ds, o),
-      outcome: d.outcome, rules: d.matched.map((m) => m.ruleId.startsWith('edge:') ? 'cạnh' : m.ruleId), ctx: ctxStr.trim(),
+      outcome: d.outcome, rules: d.matched.map((m) => m.ruleId.startsWith('edge:') ? 'cạnh' : m.ruleId),
     }])
   }
-  const run = () => record(subject, action, object, ctxText)
+  const run = () => record(subject, action, object)
   const runScenario = (i: number) => {
     const sc = sample!.scenarios[i]
-    const c = Object.entries(sc.ctx).map(([k, v]) => `${k}=${v}`).join(' ')
-    setSubject(sc.subject); setObject(sc.object); setAction(sc.action); setCtxText(c)
-    record(sc.subject, sc.action, sc.object, c)
+    setSubject(sc.subject); setObject(sc.object); setAction(sc.action)
+    record(sc.subject, sc.action, sc.object)
   }
 
   const steps = ds.tree ? ds.tree.steps : ds.graph!.steps
@@ -194,7 +192,6 @@ export function App() {
           {EXTRA.map((f) => (
             <li key={f.id}><button className={tab === f.id ? 'on' : ''} onClick={() => setTab(f.id)}>{f.label}</button></li>
           ))}
-          <li><span className="soon">Sinh luật bằng AI (làm sau)</span></li>
         </ul>
       </nav>
       {!wide && (
@@ -228,9 +225,9 @@ export function App() {
         {tab === 'tree' && <TreeTab ds={ds} focusId={focusId} />}
         {tab === 'explain' && <ExplainTab ds={ds} step={step} setStep={setStep} />}
         {tab === 'rules' && <RulesTab ds={ds} rules={rules} setRules={setRules} draft={draft} setDraft={setDraft} side={side} setSide={setSide} focusRule={focusRule} setFocusRule={setFocusRule} resetRules={() => setRules(sample?.rules ?? [])} />}
-        {tab === 'check' && <CheckTab ds={ds} subject={subject} object={object} setSubject={(s) => { setSubject(s); setResult(null) }} setObject={(o) => { setObject(o); setResult(null) }} action={action} setAction={(a) => { setAction(a); setResult(null) }} ctxText={ctxText} setCtxText={setCtxText} result={result} run={run} scenarios={sample?.scenarios ?? []} runScenario={runScenario} />}
-        {tab === 'view' && <ViewTab ds={ds} rules={allRules} user={viewUser} setUser={setViewUser} action={action} setAction={setAction} ctxText={ctxText} />}
-        {tab === 'compare' && <CompareTab ds={ds} rules={allRules} action={action} setAction={setAction} ctxText={ctxText} />}
+        {tab === 'check' && <CheckTab ds={ds} subject={subject} object={object} setSubject={(s) => { setSubject(s); setResult(null) }} setObject={(o) => { setObject(o); setResult(null) }} action={action} setAction={(a) => { setAction(a); setResult(null) }} result={result} run={run} scenarios={sample?.scenarios ?? []} runScenario={runScenario} />}
+        {tab === 'view' && <ViewTab ds={ds} rules={allRules} user={viewUser} setUser={setViewUser} action={action} setAction={setAction} />}
+        {tab === 'compare' && <CompareTab ds={ds} rules={allRules} action={action} setAction={setAction} />}
         {tab === 'safety' && <SafetyTab audit={audit} clear={() => setAudit([])} />}
         </div>
       </aside>

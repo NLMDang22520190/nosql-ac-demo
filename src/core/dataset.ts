@@ -13,7 +13,7 @@ export interface Sample {
   subjectRoots?: string[]
   objectRoots?: string[]
   rules: Rule[]
-  scenarios: { title: string; subject: string; action: 'read' | 'write' | 'delete'; object: string; ctx: Record<string, number>; expect: 'allow' | 'deny' }[]
+  scenarios: { title: string; subject: string; action: 'read' | 'write' | 'delete'; object: string; expect: 'allow' | 'not-granted' }[]
 }
 
 export interface Dataset {

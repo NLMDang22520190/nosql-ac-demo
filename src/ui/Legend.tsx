@@ -14,9 +14,12 @@ export function Legend({ kind, overlay }: { kind: 'tree' | 'graph'; overlay: boo
           <span className="lg"><i className="shape group" />Nhóm</span>
           <span className="lg"><i className="shape org" />Đơn vị</span>
           <span className="lg"><i className="shape file" />Tệp</span>
+          <span className="lg"><i className="shape role" />Vai trò</span>
+          <span className="lg"><i className="shape rp" />Nhà cung cấp tài nguyên</span>
+          <span className="lg"><i className="shape rm" />Bộ quản lý tài nguyên</span>
+          <span className="lg"><i className="shape rc" />Bên tiêu thụ</span>
           <span className="lg"><i className="edge" />Cạnh thường: tạo nên thuộc tính của nút</span>
-          <span className="lg"><i className="edge ok" />Cạnh <code>can read</code>: luật cho phép</span>
-          <span className="lg"><i className="edge no" />Cạnh <code>cannot read</code>: luật cấm</span>
+          <span className="lg"><i className="edge ok" />Cạnh <code>can read</code> (hoặc write, delete): luật cho phép</span>
         </>
       )}
       {overlay && (
@@ -24,7 +27,6 @@ export function Legend({ kind, overlay }: { kind: 'tree' | 'graph'; overlay: boo
           <span className="lg"><i className="ring subject" />Viền xanh dương: nút chủ thể của luật hoặc của đường đi</span>
           <span className="lg"><i className="ring object" />Viền cam: nút đối tượng</span>
           <span className="lg"><i className="fill ok" />Nền lục: luật cho phép</span>
-          <span className="lg"><i className="fill no" />Nền đỏ: luật cấm</span>
           {kind === 'tree' && <span className="lg"><i className="fill ok soft" />Nền nhạt: nút con kế thừa quyền</span>}
           <span className="lg"><i className="ring sel" />Viền đen hoặc vàng: nút đang chọn</span>
         </>

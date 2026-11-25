@@ -32,7 +32,7 @@ export interface TreeModel {
 }
 
 export interface GNode { id: string; type?: string; label?: string }
-export interface GEdge { from: string; to: string; label: string; action?: 'read' | 'write' | 'delete'; deny?: boolean }
+export interface GEdge { from: string; to: string; label: string; action?: 'read' | 'write' | 'delete' }
 export interface GraphModel {
   nodes: GNode[]
   edges: GEdge[]
@@ -47,14 +47,16 @@ export interface Rule {
   objectAttrs: string[]
   objectLeaf?: string
   actions: Action[]
-  permission: 'allow' | 'deny'
-  condition?: string
+  /** Tuple của bài chỉ có quyền được cấp (3.2.2, Fig. 10), nên chỉ có 'allow'. */
+  permission: 'allow'
+  /** Tên database (tuple của cây). Bỏ trống thì khớp mọi database (graph không có phần tử này). */
+  database?: string
   note?: string
 }
 
 export interface Match {
   ruleId: string
-  permission: 'allow' | 'deny'
+  permission: 'allow'
   subjectVia: string[]
   objectVia: string[]
   subjectPath: string[][]
@@ -63,7 +65,7 @@ export interface Match {
 
 export interface Decision {
   allowed: boolean
-  outcome: 'allow' | 'deny' | 'default-deny'
+  outcome: 'allow' | 'not-granted'
   matched: Match[]
   trace: string[]
   subjectChain: string[]
@@ -74,6 +76,8 @@ export interface Decision {
 export interface Space {
   closure(id: string): Map<string, string[]>
   label(id: string): string
+  /** Id nút gốc (tên database) của cây; graph không có. */
+  rootId?: string
 }
 
 export interface Meta {

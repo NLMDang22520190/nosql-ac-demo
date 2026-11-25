@@ -1,6 +1,6 @@
 import type { Decision, GraphModel, Rule, TreeModel } from '../core/types'
 
-export const COLORS = { subject: '#2447D0', object: '#D9650B', allow: '#0E9F6E', deny: '#C8302A', focus: '#F2B01E', ink: '#17202E' }
+export const COLORS = { subject: '#2447D0', object: '#D9650B', allow: '#0E9F6E', focus: '#F2B01E', ink: '#17202E' }
 
 export interface Mark { ring?: string; tint?: string; tintOpacity?: number; bold?: boolean; tag?: string; dim?: boolean }
 export type Marks = Record<string, Mark>
@@ -17,7 +17,7 @@ export function ruleMarksTree(m: TreeModel, rules: Rule[], only?: string): Marks
   const marks: Marks = {}
   for (const r of rules) {
     if (only && r.id !== only) continue
-    const tint = r.permission === 'allow' ? COLORS.allow : COLORS.deny
+    const tint = COLORS.allow
     const sides: [string[], string][] = [
       [sideNodes(r.subjectAttrs, r.subjectLeaf), COLORS.subject],
       [sideNodes(r.objectAttrs, r.objectLeaf), COLORS.object],
@@ -38,7 +38,7 @@ export function decisionMarksTree(d: Decision, subject: string, object: string):
   for (const id of d.subjectChain) marks[id] = { ring: COLORS.subject }
   for (const id of d.objectChain) marks[id] = { ...marks[id], ring: COLORS.object }
   for (const m of d.matched) {
-    const tint = m.permission === 'allow' ? COLORS.allow : COLORS.deny
+    const tint = COLORS.allow
     for (const id of [...m.subjectVia, ...m.objectVia]) marks[id] = { ...marks[id], tint, tintOpacity: 0.7, bold: true, tag: m.ruleId }
   }
   marks[subject] = { ...marks[subject], bold: true }
@@ -54,12 +54,12 @@ export function ruleMarksGraph(g: GraphModel, rules: Rule[], only?: string): GMa
   const edges: Record<string, string> = {}
   for (const r of rules) {
     if (only && r.id !== only) continue
-    const tint = r.permission === 'allow' ? COLORS.allow : COLORS.deny
+    const tint = COLORS.allow
     for (const id of sideNodes(r.subjectAttrs, r.subjectLeaf)) nodes[id] = { ring: COLORS.subject, tint, tintOpacity: 0.45, tag: r.id }
     for (const id of sideNodes(r.objectAttrs, r.objectLeaf)) nodes[id] = { ring: COLORS.object, tint, tintOpacity: 0.45, tag: r.id }
   }
   for (const e of g.edges) {
-    if (e.action && (!only || only === `edge:${e.from}-[${e.label}]->${e.to}`)) edges[edgeKey(e.from, e.to)] = e.deny ? COLORS.deny : COLORS.allow
+    if (e.action && (!only || only === `edge:${e.from}-[${e.label}]->${e.to}`)) edges[edgeKey(e.from, e.to)] = COLORS.allow
   }
   return { nodes, edges }
 }
@@ -76,7 +76,7 @@ export function decisionMarksGraph(d: Decision, subject: string, object: string)
   for (const m of d.matched) {
     walk(m.subjectPath, COLORS.subject)
     walk(m.objectPath, COLORS.object)
-    const tint = m.permission === 'allow' ? COLORS.allow : COLORS.deny
+    const tint = COLORS.allow
     for (const id of [...m.subjectVia, ...m.objectVia]) nodes[id] = { ...nodes[id], tint, tintOpacity: 0.6, bold: true, tag: m.ruleId.startsWith('edge:') ? undefined : m.ruleId }
     const mm = /^edge:(.+)-\[.*\]->(.+)$/.exec(m.ruleId)
     if (mm) edges[edgeKey(mm[1], mm[2])] = tint

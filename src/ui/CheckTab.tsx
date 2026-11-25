@@ -12,18 +12,16 @@ interface Props {
   setObject: (s: string) => void
   action: Action
   setAction: (a: Action) => void
-  ctxText: string
-  setCtxText: (s: string) => void
   result: Decision | null
   run: () => void
   scenarios: Sample['scenarios']
   runScenario: (i: number) => void
 }
 
-export function CheckTab({ ds, subject, object, setSubject, setObject, action, setAction, ctxText, setCtxText, result, run, scenarios, runScenario }: Props) {
+export function CheckTab({ ds, subject, object, setSubject, setObject, action, setAction, result, run, scenarios, runScenario }: Props) {
   const lab = (id: string) => nodeLabel(ds, id)
-  const marker = !result ? undefined : result.outcome === 'deny' ? 'rule:deny-wins' : result.outcome === 'default-deny' ? 'rule:default-deny' : 'rule:match'
-  const word = result ? (result.allowed ? 'Được phép' : 'Bị từ chối') : ''
+  const marker = !result ? undefined : result.outcome === 'allow' ? 'rule:match' : 'rule:not-granted'
+  const word = result ? (result.allowed ? 'Được phép' : 'Chưa được cấp quyền') : ''
   return (
     <div className="stack">
       <section>
@@ -49,22 +47,17 @@ export function CheckTab({ ds, subject, object, setSubject, setObject, action, s
             {ds.objects.map((id) => <option key={id} value={id}>{lab(id)}</option>)}
           </select>
         </label>
-        <label className="field">
-          <span>Ngữ cảnh yêu cầu (cho luật có điều kiện)</span>
-          <input type="text" value={ctxText} onChange={(e) => setCtxText(e.target.value)} placeholder="gio=9" />
-        </label>
         <button className="btn primary" disabled={!subject || !object} onClick={run}>Kiểm tra quyền</button>
       </section>
       {result && (
         <section className={'verdict ' + (result.allowed ? 'ok' : 'no')} aria-live="polite">
           <p className="big">{word}</p>
           <p className="why">
-            {result.outcome === 'allow' && 'Có luật cho phép khớp và không có luật cấm.'}
-            {result.outcome === 'deny' && 'Có luật cấm khớp. Cấm luôn thắng cho phép.'}
-            {result.outcome === 'default-deny' && 'Không luật nào khớp nên bị từ chối mặc định.'}
+            {result.outcome === 'allow' && 'Có luật cho phép khớp.'}
+            {result.outcome === 'not-granted' && 'Không có luật cho phép nào khớp, nên quyền này chưa được cấp.'}
           </p>
           <ol className="trace">{result.trace.map((t, i) => <li key={i}>{t}</li>)}</ol>
-          <p className="hint">Hình bên trái đã tô đường đi: viền xanh dương là chuỗi thuộc tính của chủ thể, viền cam là của đối tượng, nền lục/đỏ là nút của luật khớp.</p>
+          <p className="hint">Hình bên trái đã tô đường đi: viền xanh dương là chuỗi thuộc tính của chủ thể, viền cam là của đối tượng, nền lục là nút của luật khớp.</p>
         </section>
       )}
       {marker && <section><h3>Đoạn mã quyết định</h3><CodePanel source={rulesSrc} marker={marker} title="rules.ts: decide()" height={230} /></section>}
@@ -76,7 +69,7 @@ export function CheckTab({ ds, subject, object, setSubject, setObject, action, s
               <li key={i}>
                 <button onClick={() => runScenario(i)}>
                   <span>{s.title}</span>
-                  <span className={'expect ' + s.expect}>{s.expect === 'allow' ? 'dự kiến: được' : 'dự kiến: bị từ chối'}</span>
+                  <span className={'expect ' + s.expect}>{s.expect === 'allow' ? 'dự kiến: được phép' : 'dự kiến: chưa được cấp'}</span>
                 </button>
               </li>
             ))}

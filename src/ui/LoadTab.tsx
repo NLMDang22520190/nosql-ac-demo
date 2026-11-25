@@ -39,7 +39,7 @@ export function LoadTab({ samples, sampleId, onSample, detection, forceKind, set
     <div className="stack">
       <section>
         <h3>Chọn một mẫu</h3>
-        <p className="hint">Bốn mẫu cùng kể một câu chuyện (công ty A, phòng Kế toán, bộ phận Tài chính) trên bốn kiểu NoSQL.</p>
+        <p className="hint">Bốn mẫu đầu cùng kể một câu chuyện (công ty A, phòng Kế toán, bộ phận Tài chính) trên bốn kiểu NoSQL. Mẫu Federation (Phụ lục A của bài) chỉ để xem, chưa có luật.</p>
         <div className="sample-grid">
           {samples.map((s) => (
             <button key={s.id} className={'sample' + (sampleId === s.id ? ' active' : '')} onClick={() => onSample(s)}>
@@ -87,7 +87,7 @@ export function LoadTab({ samples, sampleId, onSample, detection, forceKind, set
             </tbody>
           </table>
         ) : (
-          <p className="hint">Với graph, nút có <code>type</code> là <code>user</code> là chủ thể, <code>file</code> là đối tượng. Hiện có {ds.subjects.length} chủ thể và {ds.objects.length} đối tượng.</p>
+          <p className="hint">Với graph, nút có <code>type</code> là <code>user</code> là chủ thể, <code>file</code> là đối tượng. Hiện có {ds.subjects.length} chủ thể và {ds.objects.length} đối tượng (nếu dữ liệu không có hai loại nút đó thì lấy các nút không có cạnh đi vào).</p>
         )}
       </section>
     </div>
