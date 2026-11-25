@@ -98,7 +98,7 @@ export function ancestorsOrSelf(m: TreeModel, id: string): string[] {
 
 const ACTION_EDGE = /^(can|cannot)\s+(read|write|delete)$/i
 
-// Graph, mục 3.2.3 / Fig. 6: đồ thị có hướng gồm nút và cạnh.
+// Graph, mục 3.1 / Fig. 6: đồ thị có hướng gồm nút và cạnh (thuộc tính bằng chuỗi cạnh/nút: mục 3.2.3, Fig. 9).
 export function buildGraph(data: unknown): GraphModel {
   const d = data as { nodes?: GNode[]; edges?: { from: string; to: string; label?: string }[] }
   const nodes: GNode[] = []

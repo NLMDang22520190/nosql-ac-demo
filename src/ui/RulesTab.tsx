@@ -95,7 +95,7 @@ export function RulesTab({ ds, rules, setRules, draft, setDraft, side, setSide, 
           <span>Điều kiện (không bắt buộc)</span>
           <input type="text" value={draft.condition} onChange={(e) => setDraft({ ...draft, condition: e.target.value })} placeholder="ví dụ: gio >= 8 and gio <= 17" />
           {condErr && <small className="err">{condErr}</small>}
-          <small className="hint">Chỉ hỗ trợ so sánh số nối bằng and. Điều kiện môi trường chỉ được bài nhắc tới ở mục 4.7, cú pháp này là của nhóm.</small>
+          <small className="hint">Chỉ hỗ trợ so sánh số nối bằng and. Bài chỉ nêu ví dụ điều kiện (mục 3.3) và điều kiện môi trường (mục 4.7), cú pháp này là của nhóm.</small>
         </label>
         <p className="sentence">{empty ? 'Chọn ít nhất một nút để thấy câu luật.' : describeRule(ds.tree ?? ((id) => id), preview)}</p>
         <button className="btn primary" disabled={empty || !draft.actions.length || !!condErr} onClick={create}>Tạo luật</button>

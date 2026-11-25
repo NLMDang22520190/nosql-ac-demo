@@ -13,7 +13,7 @@ export function TreeTab({ ds, focusId }: { ds: Dataset; focusId?: string }) {
       <div className="stack">
         <section>
           <h3>Đồ thị có hướng</h3>
-          <p>{g.nodes.length} nút, {g.edges.length} cạnh. Graph không chia tầng được, nên bài báo (mục 3.2.3, Fig. 6) dùng đồ thị có hướng: thuộc tính của một nút là những nút đi tới được từ nó qua cạnh.</p>
+          <p>{g.nodes.length} nút, {g.edges.length} cạnh. Graph không chia tầng được, nên bài báo (mục 3.1, Fig. 6) dùng đồ thị có hướng: thuộc tính của một nút là những nút đi tới được từ nó qua cạnh.</p>
           <ul className="legend">
             <li><i className="sw dash ok" /> cạnh <code>can read</code>: cạnh chính là luật cho phép</li>
             <li><i className="sw dash no" /> cạnh <code>cannot read</code>: cạnh chính là luật cấm</li>

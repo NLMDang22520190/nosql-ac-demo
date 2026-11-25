@@ -53,7 +53,7 @@ Trang tải font từ Google Fonts, nên cần có mạng. Khi mất mạng tran
 
 | Bước | Màn hình | Chức năng | Mục của bài |
 |---|---|---|---|
-| 1 | Nạp dữ liệu | Chọn 1 trong 4 mẫu. Hệ thống nêu loại NoSQL kèm căn cứ, kèm đoạn mã đưa ra kết luận. Chọn vùng chứa chủ thể và vùng chứa đối tượng. | 3.1 |
+| 1 | Nạp dữ liệu | Chọn 1 trong 4 mẫu. Hệ thống nêu loại NoSQL kèm căn cứ, kèm đoạn mã đưa ra kết luận. Chọn vùng chứa chủ thể và vùng chứa đối tượng. | 2.1, 3.1 |
 | 2 | Cây hoặc đồ thị | Key-value, wide-column, document dựng thành cây vẽ từ trên xuống (4 hoặc 5 tầng, mỗi tầng một dải ngang). Graph dựng thành đồ thị có hướng. Dữ liệu sâu quá tầng 5 được gộp và cảnh báo. | 3.1, Fig. 5, 6 |
 | 3 | Giải thích cách chia | Chạy từng bước: nút nào sinh ra từ đoạn JSON nào. JSON và dòng mã thật trong `src/core/build.ts` được tô sáng. Bảng ánh xạ đường dẫn JSON sang tầng. | 3.1 |
 | 4 | Luật phân quyền | Bấm nút trên hình để chọn thuộc tính chủ thể và đối tượng. Hệ thống đọc lại thành câu tiếng Việt. Luật hiện lên hình: viền xanh dương là chủ thể, viền cam là đối tượng, nền lục là cho phép, nền đỏ là cấm, nút con kế thừa được tô nhạt. | 3.2.1 đến 3.2.3, Fig. 7 đến 10 |
@@ -62,7 +62,7 @@ Trang tải font từ Google Fonts, nên cần có mạng. Khi mất mạng tran
 | thêm | So sánh và truy vấn ngược | Phân quyền mức database (ai có vai trò thì thấy hết) so với luật tuple trên cùng dữ liệu. Truy vấn "ai được truy cập nút này". | 3.2, 3.3, 4.1 |
 | thêm | An toàn và nhật ký | Quét chuỗi nguy hiểm như `$where`. Nhật ký mọi lượt kiểm tra, tải về dạng JSON. | 4.2, 4.6 |
 
-Luật có điều kiện (ví dụ `gio >= 8 and gio <= 17`) nằm trong màn hình Luật phân quyền và Kiểm tra quyền. Mục 4.7 của bài chỉ nêu ý tưởng điều kiện môi trường.
+Luật có điều kiện (ví dụ `gio >= 8 and gio <= 17`) nằm trong màn hình Luật phân quyền và Kiểm tra quyền. Bài chỉ nêu ví dụ điều kiện ở mục 3.3 và ý tưởng điều kiện môi trường ở mục 4.7, không đưa cú pháp.
 
 ## Dữ liệu mẫu
 
@@ -99,6 +99,8 @@ Luật là tuple của bài (mục 3.2.2), rút gọn: thay vì thuộc tính t�
 Các lựa chọn **của nhóm**, bài báo không quy định:
 
 - Cấm thắng cho phép. Nếu không có luật nào khớp thì từ chối mặc định.
+- Graph có thêm cạnh `cannot read` (cấm). Bài (Fig. 10) chỉ có cạnh cho phép.
+- Thuộc tính của nút trong graph là mọi nút đi tới được; bài mô tả là một chuỗi cạnh và nút.
 - Cú pháp điều kiện: các phép so sánh số nối bằng `and`, không dùng `eval`.
 - Bước chặn chuỗi nguy hiểm dùng danh sách mẫu (`$where`, `function(`, `eval(`, và tương tự), chưa phải bộ lọc hoàn chỉnh.
 
@@ -127,4 +129,5 @@ Các chú thích dạng `@step:...`, `@rule:...`, `@detect:...` trong mã nguồ
 - Demo không nối CSDL thật (MongoDB, Neo4j...). Lớp phân quyền chạy trên mô hình cây và đồ thị trong bộ nhớ, và việc "viết lại truy vấn" chưa được làm.
 - Không đo hiệu năng.
 - Giao diện chỉ nạp 4 mẫu có sẵn. Dữ liệu mới thêm bằng cách tạo tệp trong `samples/`, không dán hay tải lên trực tiếp.
-- Sinh luật bằng AI chưa làm.
+- Sinh luật bằng AI chưa làm (bài nói tới ở mục 4.8).
+- Chưa có các phần sau của bài: RBAC bằng một tầng nút vai trò (mục 3.2.2, 3.2.3), ví dụ liên hiệp tài nguyên (Phụ lục A), và các cân nhắc 4.3 đến 4.5, 4.9 (ngôn ngữ truy vấn, nhất quán dữ liệu, hiệu năng, kết hợp RDBMS).

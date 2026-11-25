@@ -164,7 +164,7 @@ Dùng mẫu Document, bấm theo thứ tự này. Mỗi bước ghi kết quả 
 
 **Phần AI sinh luật đâu?** Chưa làm trong bản này. Trên thanh bên trái có ghi "làm sau".
 
-**Cú pháp điều kiện có trong bài không?** Không. Bài chỉ nhắc điều kiện môi trường ở mục 4.7 như một hướng cần cân nhắc. Cú pháp `biến so sánh số and ...` là của nhóm, và demo không dùng `eval`.
+**Cú pháp điều kiện có trong bài không?** Không. Bài chỉ nêu ví dụ điều kiện ở mục 3.3 ("không truy cập dữ liệu có class lớn hơn 10") và nhắc điều kiện môi trường ở mục 4.7 như một hướng cần cân nhắc. Cú pháp `biến so sánh số and ...` là của nhóm, và demo không dùng `eval`.
 
 **Bộ chặn `$where` đã đủ chưa?** Chưa. Nó dùng danh sách mẫu chuỗi nguy hiểm để minh họa ý của mục 4.2, chưa phải bộ lọc hoàn chỉnh.
 

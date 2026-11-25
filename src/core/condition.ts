@@ -1,4 +1,4 @@
-// Điều kiện môi trường rất nhỏ (mục 4.7 của bài chỉ nêu ý tưởng, cú pháp là của nhóm):
+// Điều kiện môi trường rất nhỏ (bài chỉ nêu ví dụ điều kiện ở mục 3.3 và điều kiện môi trường ở mục 4.7, cú pháp là của nhóm):
 //   biến toán_tử số [and biến toán_tử số ...]   ví dụ: gio >= 8 and gio < 17
 // Không dùng eval.
 export type Ctx = Record<string, number>
