@@ -79,7 +79,7 @@ export function decide(space: Space, rules: Rule[], subject: string, action: Act
   trace.push(`Đối tượng "${L(object)}" có các nút thuộc tính: ${[...oc.keys()].map(L).join(' → ')}.`)
   for (const r of rules) {
     if (!covers(r, action)) continue
-    if (r.database !== undefined && r.database !== space.rootId) continue // @rule:database
+    if (r.database !== undefined && r.database !== space.rootId) continue
     const sNeed = [...r.subjectAttrs, ...(r.subjectLeaf ? [r.subjectLeaf] : [])]
     const oNeed = [...r.objectAttrs, ...(r.objectLeaf ? [r.objectLeaf] : [])]
     if (!sNeed.every((n) => sc.has(n)) || !oNeed.every((n) => oc.has(n))) continue // @rule:match

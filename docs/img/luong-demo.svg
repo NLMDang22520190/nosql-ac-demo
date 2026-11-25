@@ -32,7 +32,7 @@
 <text x="924" y="73" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" >5</text>
 <text x="948" y="73" font-size="14.5" fill="#17202E" font-weight="700" text-anchor="start" >Kiểm tra quyền</text>
 <text x="910" y="112" font-size="12" fill="#5B6678" font-weight="400" text-anchor="start" >Vào: ai, làm gì, với cái gì</text>
-<text x="910" y="140" font-size="12" fill="#17202E" font-weight="500" text-anchor="start" >Ra: được hay từ chối, và vì sao</text>
+<text x="910" y="140" font-size="12" fill="#17202E" font-weight="500" text-anchor="start" >Ra: được phép hay chưa được cấp, và vì sao</text>
 <text x="16" y="226" font-size="12.5" fill="#5B6678" font-weight="500" text-anchor="start" >Dùng được sau khi đã có luật (bước 4) và kết quả kiểm tra (bước 5)</text>
 <rect x="16" y="242" width="270" height="52" rx="6" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
 <text x="151" y="273" font-size="13.5" fill="#17202E" font-weight="600" text-anchor="middle" >Dữ liệu theo người dùng</text>
