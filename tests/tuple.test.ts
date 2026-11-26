@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { tupleRows } from '../src/core/rules'
+import { tupleRows, ruleJson } from '../src/core/rules'
 import type { Rule } from '../src/core/types'
 
 // NIST IR 8504, 3.2.2: {database, non-tree nodes of attributes for subjects, leaf node for the subject (optional),
@@ -46,5 +46,25 @@ describe('tupleRows (the rule as the paper tuple)', () => {
   it('a graph rule has no database element value', () => {
     const g: Rule = { id: 'G1', subjectAttrs: ['VaiTro_TruongPhong'], objectAttrs: ['BoPhanTaiChinh'], actions: ['read'], permission: 'allow' }
     expect(tupleRows(g, id)[0]).toMatchObject({ key: 'database', values: [] })
+  })
+})
+
+describe('ruleJson (the rule as JSON, same shape as samples/*.json)', () => {
+  it('is valid JSON that round-trips to the rule without undefined fields', () => {
+    const r: Rule = { ...full, note: 'ghi chú' }
+    expect(JSON.parse(ruleJson(r))).toEqual(r)
+    expect(JSON.parse(ruleJson({ id: 'G1', subjectAttrs: ['A'], objectAttrs: ['B'], actions: ['read'], permission: 'allow' }))).toEqual({
+      id: 'G1', subjectAttrs: ['A'], objectAttrs: ['B'], actions: ['read'], permission: 'allow',
+    })
+  })
+
+  it('lists the keys in the order of the paper tuple, id first, note last', () => {
+    const keys = Object.keys(JSON.parse(ruleJson({ ...full, subjectLeaf: 'An', note: 'x' })))
+    expect(keys).toEqual(['id', 'database', 'subjectAttrs', 'subjectLeaf', 'objectAttrs', 'objectLeaf', 'actions', 'permission', 'note'])
+  })
+
+  it('is indented over several lines', () => {
+    expect(ruleJson(full).split('
+').length).toBeGreaterThan(5)
   })
 })
