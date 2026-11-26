@@ -153,9 +153,49 @@ Dùng mẫu Document, bấm theo thứ tự này. Mỗi bước ghi kết quả 
 
 Đổi mẫu sẽ nạp lại luật mẫu của mẫu đó và bỏ luật bạn vừa tạo.
 
+## Kịch bản cho ba màn hình "Minh họa thêm"
+
+Ba màn này nằm dưới nhóm "Minh họa thêm" ở cột trái. Dùng mẫu Document với luật mẫu (chưa thêm luật nào), mỗi màn khoảng 1 đến 2 phút. Nếu bạn đã chạy kịch bản 7 phút ở trên, số liệu có thể lệch một chút vì luật bạn tạo ở bước 5. Bấm "Khôi phục luật mẫu" ở màn "Luật phân quyền" để về trạng thái ban đầu.
+
+### Dữ liệu theo người dùng (khoảng 1 phút)
+
+Ý chính: cùng một CSDL, mỗi người thấy một phần khác nhau. Phần không có luật cho phép bị che. Đây là cách nhìn trực quan của việc phân quyền mịn mà mục 3.3 và 4.1 nói NoSQL thường thiếu.
+
+1. Vào "Dữ liệu theo người dùng". Chọn người dùng **Chi**, hành động **Đọc**.
+2. Chỉ vào dòng đầu: Chi đọc được **2 / 4** đối tượng. Hai tệp của chi nhánh Hà Nội (báo cáo Q3, ngân sách 2027) hiện tên, báo cáo HCM và bảng lương hiện dấu chấm kèm chữ "bị che". Nói: luật R2 gán ở chi nhánh Hà Nội, quyền kế thừa xuống từng tệp.
+3. Đổi sang **Dũng**. Chỉ còn **1 / 4**: bảng lương (luật R3).
+4. Đổi hành động sang **Ghi** với Chi. Vẫn thấy hai tệp Hà Nội, vì R2 cho cả đọc và ghi. Đổi sang **Xóa**: tất cả bị che.
+
+Nếu hỏi "bị che hay bị cấm?": ở đây "che" nghĩa là chưa có luật cho phép nào phủ, bài không có luật cấm.
+
+### So sánh và truy vấn ngược (khoảng 2 phút)
+
+Ý chính: phân quyền mức database thường cấp thừa, luật tuple thì chính xác hơn. Và với luật dạng nút, câu hỏi "ai được truy cập tệp này" trả lời được ngay. Bài nói câu này khó trên NoSQL (mục 3.2).
+
+1. Vào "So sánh và truy vấn ngược". Hành động **Đọc**.
+2. Đọc dòng tổng kết: mức database cho phép **16 / 16** cặp, luật tuple chỉ cho **5**, mức database cấp thừa **11**. Chỉ vào hai bảng: bên trái toàn "được", bên phải chỉ vài ô "được". Nói: mô hình "ai có vai trò thì thấy hết" là thực trạng bài nêu ở mục 3.3 và 4.1.
+3. Kéo xuống "Ai được truy cập nút này?". Chọn `baocao_Q3.pdf`: được đọc là An, Bình, Chi, chưa được cấp là Dũng. Chọn `luong_T10.xlsx`: chỉ Dũng được đọc.
+4. Nói cách làm: hệ thống không tra một bảng quyền có sẵn, nó thử từng chủ thể qua cùng hàm kiểm tra quyền.
+5. Tùy chọn: sang "Luật phân quyền", tạo luật cho `nhom_tuyendung` đọc `chinhanh_HCM`, quay lại màn này. Con số tuple tăng lên **6**, và `baocao_HCM_Q3.pdf` có thêm Dũng.
+
+### An toàn và nhật ký (khoảng 2 phút)
+
+Ý chính: hai việc bài nhắc tới ở mục 4.2 (injection qua `$where`) và 4.6 (ghi nhật ký truy cập). Bộ chặn là danh sách mẫu để minh họa, không phải bộ lọc hoàn chỉnh.
+
+1. Vào "An toàn và nhật ký". Ô trên cùng đã có sẵn `{"$where": "sleep(5000)"}`. Kết quả: bị chặn, kèm hai lý do ($where, và lời gọi `sleep`).
+2. Bấm lần lượt hai nút còn lại: "Hàm JavaScript" bị chặn vì có định nghĩa hàm, "Chèn câu lệnh" bị chặn vì có câu lệnh sau dấu chấm phẩy.
+3. Xóa ô và gõ `{"phong": "KeToan"}`. Kết quả: an toàn, được chấp nhận.
+4. Nói: `$where` nhận cả hàm JavaScript, nên kẻ tấn công có thể chèn mã vào truy vấn (mục 4.2).
+5. Kéo xuống "Nhật ký". Nếu còn trống, sang "Kiểm tra quyền" bấm 2 đến 3 kịch bản rồi quay lại. Mỗi lượt có giờ, chủ thể, hành động, đối tượng, kết quả (Được phép hoặc Chưa được cấp) và luật đã khớp. Cạnh của graph hiện là "cạnh".
+6. Bấm "Tải JSON" để tải nhật ký. "Xóa nhật ký" làm sạch bảng.
+
+Nhật ký chỉ nằm trong bộ nhớ của trang. Tải lại trang là mất, nên nếu cần giữ thì tải JSON trước.
+
 ## Câu hỏi hay gặp
 
 **Vì sao chủ thể nằm trong CSDL?** Đó là giả định của bài báo: người dùng, tệp và thuộc tính đều lưu trong chính NoSQL, nên luật tham chiếu thẳng tới nút trong cây.
+
+**Demo lưu dữ liệu ở đâu?** Không lưu đâu cả. Luật bạn tạo, nhật ký và lựa chọn nằm trong bộ nhớ của trang, không dùng localStorage hay máy chủ. Tải lại trang (F5) là về trạng thái ban đầu. Muốn về luật mẫu mà không tải lại: nút "Khôi phục luật mẫu" ở màn Luật phân quyền, và "Xóa nhật ký" ở màn An toàn và nhật ký.
 
 **Demo có nối MongoDB hay Neo4j thật không?** Không. Lớp phân quyền chạy trên mô hình cây và đồ thị trong bộ nhớ, dựng từ JSON mẫu. Chưa có phần viết lại truy vấn, và chưa đo hiệu năng.
 
