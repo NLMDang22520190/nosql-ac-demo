@@ -103,6 +103,7 @@ Bảng cuối trang liệt kê mọi đường dẫn JSON và tầng của nó. 
 1. Bấm nút trên hình để chọn thuộc tính chủ thể, rồi nút để chọn thuộc tính đối tượng. Nút ở nhánh chủ thể tự vào phía chủ thể, nút ở nhánh đối tượng tự vào phía đối tượng. Nút lá (một người, một tệp cụ thể) vào ô "nút lá".
 2. Chọn hành động (đọc, ghi, xóa).
 3. Đọc câu luật tiếng Việt hiện ra ở giữa, rồi bấm "Tạo luật". Luật với cây gắn sẵn tên database.
+4. Muốn thấy luật dưới dạng tuple của bài (mục 3.2.2), mở "Xem tuple của luật đang dựng" ngay dưới ô hành động. Bảng liệt kê bảy phần tử theo đúng thứ tự: database, thuộc tính chủ thể, nút lá chủ thể (tùy chọn), thuộc tính đối tượng, nút lá đối tượng (tùy chọn), hành động, quyền. Phần tử để trống nghĩa là áp dụng cho mọi nút. Mỗi luật trong danh sách bên dưới cũng có nút "Xem tuple" để mở cùng bảng đó.
 
 Danh sách luật hiện có nằm bên dưới. Bấm một luật để chỉ tô riêng luật đó trên hình. Viền xanh dương là nút chủ thể, viền cam là nút đối tượng, nền lục là nút của luật cho phép, nền nhạt hơn là nút con kế thừa. Nút "Khôi phục luật mẫu" đưa danh sách về như lúc mới nạp.
 

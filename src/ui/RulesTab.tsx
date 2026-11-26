@@ -1,5 +1,5 @@
 import type { Dataset } from '../core/dataset'
-import { actionVi, describeRule } from '../core/rules'
+import { actionVi, describeRule, tupleRows } from '../core/rules'
 import type { Action, Rule } from '../core/types'
 import { ACTIONS, nodeLabel } from './util'
 
@@ -12,6 +12,28 @@ export interface Draft {
   note: string
 }
 export const emptyDraft = (): Draft => ({ subjectAttrs: [], objectAttrs: [], actions: ['read'], note: '' })
+
+const TUPLE_FORMULA = '{ database, thuộc tính chủ thể, nút lá chủ thể?, thuộc tính đối tượng, nút lá đối tượng?, hành động, quyền }'
+
+/** Một luật viết lại đúng thứ tự phần tử tuple của bài (mục 3.2.2). */
+function TupleView({ rule, lab }: { rule: Rule; lab: (id: string) => string }) {
+  const rows = tupleRows(rule, lab)
+  return (
+    <table className="tuple">
+      <thead><tr><th>#</th><th>Phần tử của tuple</th><th>Trong bài (3.2.2)</th><th>Giá trị</th></tr></thead>
+      <tbody>
+        {rows.map((r, i) => (
+          <tr key={r.key}>
+            <td>{i + 1}</td>
+            <td>{r.vi}{r.optional && <small> (tùy chọn)</small>}</td>
+            <td className="mono">{r.paper}</td>
+            <td>{r.values.length ? r.values.map((v) => <code key={v} className="tv">{v}</code>) : <span className="hint">{r.optional ? 'bỏ trống' : r.key === 'database' ? 'không có (graph)' : 'bỏ trống = mọi nút'}</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
 
 interface Props {
   ds: Dataset
@@ -76,6 +98,11 @@ export function RulesTab({ ds, rules, setRules, draft, setDraft, side, setSide, 
             ))}
           </fieldset>
         </div>
+        <details className="tuple-box" open={!empty}>
+          <summary>Xem tuple của luật đang dựng</summary>
+          <p className="hint mono">{TUPLE_FORMULA}</p>
+          <TupleView rule={preview} lab={lab} />
+        </details>
         <p className="sentence">{empty ? 'Chọn ít nhất một nút để thấy câu luật.' : describeRule(ds.tree ?? ((id) => id), preview)}</p>
         <button className="btn primary" disabled={empty || !draft.actions.length} onClick={create}>Tạo luật</button>
       </section>
@@ -96,6 +123,7 @@ export function RulesTab({ ds, rules, setRules, draft, setDraft, side, setSide, 
                   {r.note && <small>{r.note}</small>}
                   <small className="mono">{r.actions.map(actionVi).join(', ')}</small>
                 </button>
+                <details className="tuple-box rule-tuple"><summary>Xem tuple</summary><TupleView rule={r} lab={lab} /></details>
                 {!isEdge && <button className="x" aria-label={`Xóa luật ${r.id}`} onClick={() => setRules(rules.filter((x) => x.id !== r.id))}>Xóa</button>}
               </li>
             )

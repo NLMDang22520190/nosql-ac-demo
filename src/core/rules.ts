@@ -94,3 +94,25 @@ export function decide(space: Space, rules: Rule[], subject: string, action: Act
   else trace.push('Không có luật cho phép nào khớp, nên quyền này chưa được cấp (theo bài, chỉ có luật cho phép).') // @rule:not-granted
   return { allowed: outcome === 'allow', outcome, matched, trace, subjectChain: [...sc.keys()], objectChain: [...oc.keys()] }
 }
+
+export interface TupleRow {
+  key: 'database' | 'subjectAttrs' | 'subjectLeaf' | 'objectAttrs' | 'objectLeaf' | 'actions' | 'permission'
+  /** Tên phần tử trong bài (mục 3.2.2). */
+  paper: string
+  vi: string
+  optional: boolean
+  values: string[]
+}
+
+/** Luật viết lại thành tuple của bài (mục 3.2.2): đủ 7 phần tử, đúng thứ tự, phần tử bỏ trống có values rỗng. */
+export function tupleRows(r: Rule, label: (id: string) => string): TupleRow[] {
+  return [
+    { key: 'database', paper: 'database', vi: 'Database chứa luật', optional: false, values: r.database ? [r.database] : [] },
+    { key: 'subjectAttrs', paper: 'non-tree nodes of attributes for subjects', vi: 'Thuộc tính của chủ thể', optional: false, values: r.subjectAttrs.map(label) },
+    { key: 'subjectLeaf', paper: 'leaf node for the subject (optional)', vi: 'Nút lá của chủ thể', optional: true, values: r.subjectLeaf ? [label(r.subjectLeaf)] : [] },
+    { key: 'objectAttrs', paper: 'non-tree nodes of attributes for objects', vi: 'Thuộc tính của đối tượng', optional: false, values: r.objectAttrs.map(label) },
+    { key: 'objectLeaf', paper: 'leaf node for the object (optional)', vi: 'Nút lá của đối tượng', optional: true, values: r.objectLeaf ? [label(r.objectLeaf)] : [] },
+    { key: 'actions', paper: 'actions', vi: 'Hành động', optional: false, values: [...r.actions] },
+    { key: 'permission', paper: 'permission', vi: 'Quyền', optional: false, values: [r.permission] },
+  ]
+}

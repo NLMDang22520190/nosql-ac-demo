@@ -282,3 +282,17 @@ g[data-node]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2p
 .legend-bar .lg { display: block; }
 .legend-bar i { margin-right: 7px; vertical-align: -2px; }
 .flow, .extra { scrollbar-width: thin; }
+
+/* Cấu trúc tuple (mục 3.2.2) */
+.rule-list li { flex-wrap: wrap; }
+.rule-tuple { flex: 0 0 100%; order: 1; border-top: 1px solid var(--line); background: var(--ground); }
+.tuple-box { margin: 10px 0; }
+.tuple-box > summary { cursor: pointer; font-weight: 600; font-size: 13px; padding: 6px 10px; color: var(--deep); }
+.tuple-box > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tuple-box > .hint { margin: 4px 10px; word-break: break-word; }
+.tuple { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
+.tuple th, .tuple td { text-align: left; padding: 5px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.tuple th { font-size: 11.5px; color: var(--muted); font-weight: 600; background: var(--ground); }
+.tuple td:first-child { color: var(--muted); width: 24px; }
+.tuple .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+.tuple .tv { display: inline-block; margin: 0 4px 2px 0; padding: 1px 6px; background: var(--ground); border: 1px solid var(--line); border-radius: 3px; font-size: 12px; word-break: break-all; }
