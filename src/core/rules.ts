@@ -116,3 +116,19 @@ export function tupleRows(r: Rule, label: (id: string) => string): TupleRow[] {
     { key: 'permission', paper: 'permission', vi: 'Quyền', optional: false, values: [r.permission] },
   ]
 }
+
+/** Luật dưới dạng JSON, cùng khuôn với `rules` trong samples/*.json. Khóa theo thứ tự tuple của bài; bỏ trường không có. */
+export function ruleJson(r: Rule): string {
+  const o: Record<string, unknown> = {}
+  const put = (k: string, v: unknown) => { if (v !== undefined) o[k] = v }
+  put('id', r.id)
+  put('database', r.database)
+  put('subjectAttrs', r.subjectAttrs)
+  put('subjectLeaf', r.subjectLeaf)
+  put('objectAttrs', r.objectAttrs)
+  put('objectLeaf', r.objectLeaf)
+  put('actions', r.actions)
+  put('permission', r.permission)
+  put('note', r.note)
+  return JSON.stringify(o, null, 2)
+}

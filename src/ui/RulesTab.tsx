@@ -1,5 +1,6 @@
 import type { Dataset } from '../core/dataset'
-import { actionVi, describeRule, tupleRows } from '../core/rules'
+import { useState } from 'react'
+import { actionVi, describeRule, ruleJson, tupleRows } from '../core/rules'
 import type { Action, Rule } from '../core/types'
 import { ACTIONS, nodeLabel } from './util'
 
@@ -32,6 +33,24 @@ function TupleView({ rule, lab }: { rule: Rule; lab: (id: string) => string }) {
         ))}
       </tbody>
     </table>
+  )
+}
+
+/** Cùng luật đó dưới dạng JSON: đúng khuôn của `rules` trong samples/*.json, nên dán thẳng vào được. */
+function JsonView({ rule }: { rule: Rule }) {
+  const [copied, setCopied] = useState(false)
+  const text = ruleJson(rule)
+  const copy = () => {
+    try { void navigator.clipboard.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) }) } catch { /* không có clipboard: bỏ qua */ }
+  }
+  return (
+    <div className="json-box">
+      <div className="row between">
+        <small className="hint">JSON, cùng khuôn với <code>rules</code> trong <code>samples/*.json</code> (nút trong luật ghi bằng id)</small>
+        <button className="btn small" onClick={copy}>{copied ? 'Đã chép' : 'Sao chép JSON'}</button>
+      </div>
+      <pre className="tuple-json" tabIndex={0} aria-label={'JSON của luật ' + rule.id}>{text}</pre>
+    </div>
   )
 }
 
@@ -99,9 +118,10 @@ export function RulesTab({ ds, rules, setRules, draft, setDraft, side, setSide, 
           </fieldset>
         </div>
         <details className="tuple-box" open={!empty}>
-          <summary>Xem tuple của luật đang dựng</summary>
+          <summary>Xem tuple và JSON của luật đang dựng</summary>
           <p className="hint mono">{TUPLE_FORMULA}</p>
           <TupleView rule={preview} lab={lab} />
+          <JsonView rule={preview} />
         </details>
         <p className="sentence">{empty ? 'Chọn ít nhất một nút để thấy câu luật.' : describeRule(ds.tree ?? ((id) => id), preview)}</p>
         <button className="btn primary" disabled={empty || !draft.actions.length} onClick={create}>Tạo luật</button>
@@ -123,7 +143,7 @@ export function RulesTab({ ds, rules, setRules, draft, setDraft, side, setSide, 
                   {r.note && <small>{r.note}</small>}
                   <small className="mono">{r.actions.map(actionVi).join(', ')}</small>
                 </button>
-                <details className="tuple-box rule-tuple"><summary>Xem tuple</summary><TupleView rule={r} lab={lab} /></details>
+                <details className="tuple-box rule-tuple"><summary>Xem tuple và JSON</summary><TupleView rule={r} lab={lab} /><JsonView rule={r} /></details>
                 {!isEdge && <button className="x" aria-label={`Xóa luật ${r.id}`} onClick={() => setRules(rules.filter((x) => x.id !== r.id))}>Xóa</button>}
               </li>
             )

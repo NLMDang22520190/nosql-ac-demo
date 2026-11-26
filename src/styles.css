@@ -296,3 +296,6 @@ g[data-node]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2p
 .tuple td:first-child { color: var(--muted); width: 24px; }
 .tuple .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--muted); }
 .tuple .tv { display: inline-block; margin: 0 4px 2px 0; padding: 1px 6px; background: var(--ground); border: 1px solid var(--line); border-radius: 3px; font-size: 12px; word-break: break-all; }
+.json-box { margin: 8px 10px 10px; }
+.tuple-json { margin: 6px 0 0; padding: 10px 12px; background: var(--deep); color: #E6ECF7; border-radius: 4px; font: 12px/1.55 'JetBrains Mono', ui-monospace, monospace; overflow-x: auto; white-space: pre; }
+.tuple-json:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
