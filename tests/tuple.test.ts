@@ -64,7 +64,6 @@ describe('ruleJson (the rule as JSON, same shape as samples/*.json)', () => {
   })
 
   it('is indented over several lines', () => {
-    expect(ruleJson(full).split('
-').length).toBeGreaterThan(5)
+    expect(ruleJson(full).split(String.fromCharCode(10)).length).toBeGreaterThan(5)
   })
 })
