@@ -9,7 +9,7 @@ import { ExplainTab, TreeTab } from './ui/ExplainTab'
 import { GraphView } from './ui/GraphView'
 import { Legend } from './ui/Legend'
 import { KIND_VI, LoadTab } from './ui/LoadTab'
-import { decisionMarksGraph, decisionMarksTree, ruleMarksGraph, ruleMarksTree, type GMarks, type Marks } from './ui/marks'
+import { decisionMarksGraph, decisionMarksTree, ruleLinksGraph, ruleMarksGraph, ruleMarksTree, type GMarks, type Marks } from './ui/marks'
 import { CompareTab, SafetyTab, ViewTab, type AuditEntry } from './ui/MoreTabs'
 import { emptyDraft, RulesTab, type Draft } from './ui/RulesTab'
 import { TreeView } from './ui/TreeView'
@@ -208,7 +208,7 @@ export function App() {
           {ds.tree ? (
             <TreeView model={ds.tree} marks={treeMarks} selected={selectedNodes} onSelect={onNode} subjectRoots={ds.subjectRoots} objectRoots={ds.objectRoots} focus={focus} />
           ) : (
-            <GraphView graph={ds.graph!} marks={graphMarks} selected={selectedNodes} focus={focus} onSelect={onNode} visible={visible} />
+            <GraphView graph={ds.graph!} marks={graphMarks} links={tab === 'rules' ? ruleLinksGraph(allRules, focusRule) : undefined} selected={selectedNodes} focus={focus} onSelect={onNode} visible={visible} />
           )}
           <Legend kind={ds.tree ? 'tree' : 'graph'} overlay={tab === 'rules' || tab === 'check'} />
         </main>

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import type { GNode, GraphModel } from '../core/types'
 import { fitText } from './fit'
-import { edgeKey, type GMarks } from './marks'
+import { edgeKey, type GMarks, type RuleLink } from './marks'
 import { ZoomPane } from './ZoomPane'
 
 const LX = 270 // khoảng cách giữa các cột
@@ -18,6 +18,8 @@ const TYPE_STROKE: Record<string, string> = { user: '#3B4F7A', group: '#5E4B8B',
 interface Props {
   graph: GraphModel
   marks?: GMarks
+  /** Luật vẽ thành nét đứt nối nút chủ thể với nút đối tượng (bước Luật phân quyền). */
+  links?: RuleLink[]
   selected?: string[]
   focus?: string
   onSelect?: (id: string) => void
@@ -67,7 +69,7 @@ function layoutGraph(graph: GraphModel) {
   return { pos, col, w: PAD * 2 + (cols.length - 1) * LX + W, h: PAD * 2 + (rows - 1) * LY + H + 16 }
 }
 
-export function GraphView({ graph, marks, selected = [], focus, onSelect, visible }: Props) {
+export function GraphView({ graph, marks, links = [], selected = [], focus, onSelect, visible }: Props) {
   const layout = useMemo(() => layoutGraph(graph), [graph])
   return (
     <ZoomPane width={layout.w} height={layout.h} label="Đồ thị có hướng" resetKey={graph}>
@@ -79,15 +81,15 @@ export function GraphView({ graph, marks, selected = [], focus, onSelect, visibl
             </marker>
           ))}
         </defs>
-        {graph.edges.map((e, i) => {
+        {[...graph.edges.map((e) => ({ e, link: false })), ...links.map((l) => ({ e: { from: l.from, to: l.to, label: l.label, action: 'read' as const }, link: true }))].map(({ e, link }, i) => {
           const a = layout.pos[e.from]
           const b = layout.pos[e.to]
           const ca = layout.col[e.from]
           const cb = layout.col[e.to]
           const k = edgeKey(e.from, e.to)
-          const hl = marks?.edges[k]
+          const hl = link ? '#0E9F6E' : marks?.edges[k]
           const color = hl ?? (e.action ? '#0E9F6E' : '#8A96AB')
-          const hidden = visible && !visible.edges.has(k)
+          const hidden = !link && visible && !visible.edges.has(k)
           let d: string
           let lx: number
           let ly: number

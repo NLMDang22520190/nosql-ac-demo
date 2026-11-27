@@ -1,3 +1,4 @@
+import { actionVi } from '../core/rules'
 import type { Decision, GraphModel, Rule, TreeModel } from '../core/types'
 
 export const COLORS = { subject: '#2447D0', object: '#D9650B', allow: '#0E9F6E', focus: '#F2B01E', ink: '#17202E' }
@@ -84,4 +85,19 @@ export function decisionMarksGraph(d: Decision, subject: string, object: string)
   nodes[subject] = { ...nodes[subject], bold: true, ring: COLORS.subject }
   nodes[object] = { ...nodes[object], bold: true, ring: COLORS.object }
   return { nodes, edges }
+}
+
+export interface RuleLink { ruleId: string; from: string; to: string; label: string }
+
+/** Luật không nằm sẵn trong cạnh của đồ thị được vẽ thành nét đứt từ từng nút chủ thể tới từng nút đối tượng (Fig. 10: một chuỗi liên kết là một luật). */
+export function ruleLinksGraph(rules: Rule[], only?: string): RuleLink[] {
+  const out: RuleLink[] = []
+  for (const r of rules) {
+    if (r.id.startsWith('edge:') || (only && r.id !== only)) continue
+    const label = `${r.id}: ${r.actions.map(actionVi).join(', ')}`
+    for (const from of sideNodes(r.subjectAttrs, r.subjectLeaf)) {
+      for (const to of sideNodes(r.objectAttrs, r.objectLeaf)) if (to !== from) out.push({ ruleId: r.id, from, to, label })
+    }
+  }
+  return out
 }

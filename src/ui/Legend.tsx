@@ -19,7 +19,7 @@ export function Legend({ kind, overlay }: { kind: 'tree' | 'graph'; overlay: boo
           <span className="lg"><i className="shape rm" />Bộ quản lý tài nguyên</span>
           <span className="lg"><i className="shape rc" />Bên tiêu thụ</span>
           <span className="lg"><i className="edge" />Cạnh thường: tạo nên thuộc tính của nút</span>
-          <span className="lg"><i className="edge ok" />Cạnh <code>can read</code> (hoặc write, delete): luật cho phép</span>
+          <span className="lg"><i className="edge ok" />Nét đứt: luật cho phép. Cạnh <code>can read</code> (hoặc write, delete) nằm sẵn trong dữ liệu, nhãn <code>G1: đọc</code> là luật vẽ từ nút chủ thể tới nút đối tượng</span>
         </>
       )}
       {overlay && (
