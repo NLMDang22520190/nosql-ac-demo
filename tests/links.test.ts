@@ -19,6 +19,11 @@ describe('ruleLinksGraph (a rule drawn as dashed links from subject nodes to obj
     expect(ruleLinksGraph([edgeRule, anyone])).toEqual([])
   })
 
+  it('draws no link when subject node and object node are the same node', () => {
+    const self: Rule = { id: 'G9', subjectAttrs: ['PhongNhanSu'], objectAttrs: ['PhongNhanSu'], actions: ['read'], permission: 'allow' }
+    expect(ruleLinksGraph([self])).toEqual([])
+  })
+
   it('draws only the focused rule when one is given', () => {
     expect(ruleLinksGraph([g1, g2], 'G1').map((x) => x.ruleId)).toEqual(['G1'])
     expect(ruleLinksGraph([g1, g2], 'nope')).toEqual([])
