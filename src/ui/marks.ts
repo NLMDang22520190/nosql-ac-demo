@@ -1,9 +1,11 @@
 import { actionVi } from '../core/rules'
-import type { Decision, GraphModel, Rule, TreeModel } from '../core/types'
+import { decide } from '../core/rules'
+import type { Action, Decision, GraphModel, Rule, Space, TreeModel } from '../core/types'
+import type { NodeState } from '../core/view'
 
 export const COLORS = { subject: '#2447D0', object: '#D9650B', allow: '#0E9F6E', focus: '#F2B01E', ink: '#17202E' }
 
-export interface Mark { ring?: string; tint?: string; tintOpacity?: number; bold?: boolean; tag?: string; dim?: boolean }
+export interface Mark { ring?: string; tint?: string; tintOpacity?: number; bold?: boolean; tag?: string; dim?: boolean; dash?: boolean }
 export type Marks = Record<string, Mark>
 
 function descendants(m: TreeModel, id: string, out: string[] = []): string[] {
@@ -100,4 +102,56 @@ export function ruleLinksGraph(rules: Rule[], only?: string): RuleLink[] {
     }
   }
   return out
+}
+
+// Trang so sánh: màu nền theo trạng thái truy cập (đậm = được hết, nhạt = một phần, xám = chưa cấp).
+const NONE_TINT = '#8A96AB'
+const stateMark = (st: NodeState): Mark =>
+  st === 'all' ? { tint: COLORS.allow, tintOpacity: 0.62 } : st === 'some' ? { tint: COLORS.allow, tintOpacity: 0.24 } : { tint: NONE_TINT, tintOpacity: 0.3 }
+
+export interface CompareOpts {
+  subject: string
+  /** Nút đối tượng đang được hỏi (viền cam). */
+  asked?: string
+  /** Chủ thể được khoanh viền xanh theo truy vấn ngược: được hết (nét liền), một phần (nét đứt). */
+  rings?: { all: string[]; some: string[] }
+}
+
+function ringMarks(marks: Marks, o: CompareOpts): Marks {
+  for (const s of o.rings?.some ?? []) marks[s] = { ...marks[s], ring: COLORS.subject, dash: true }
+  for (const s of o.rings?.all ?? []) marks[s] = { ...marks[s], ring: COLORS.subject }
+  if (o.subject) marks[o.subject] = { ...marks[o.subject], ring: COLORS.subject, dash: false, bold: true }
+  if (o.asked) marks[o.asked] = { ...marks[o.asked], ring: COLORS.object, bold: true }
+  return marks
+}
+
+/** Cây bên trái: mức database, mọi nút phía đối tượng được coi là được hết. */
+export function compareMarksDb(states: Record<string, NodeState>, o: CompareOpts): Marks {
+  const marks: Marks = {}
+  for (const id of Object.keys(states)) marks[id] = stateMark('all')
+  return ringMarks(marks, o)
+}
+
+/** Cây bên phải: màu theo accessStates, kèm tên luật (R1...) ở nút mà luật cho phép gắn vào. */
+export function compareMarksTuple(states: Record<string, NodeState>, space: Space, rules: Rule[], subject: string, action: Action, objects: string[], o: CompareOpts): Marks {
+  const marks: Marks = {}
+  for (const [id, st] of Object.entries(states)) marks[id] = stateMark(st)
+  const tags: Record<string, Set<string>> = {}
+  if (subject) {
+    for (const ob of objects) {
+      for (const m of decide(space, rules, subject, action, ob).matched) {
+        if (m.ruleId.startsWith('edge:')) continue
+        for (const via of m.objectVia) (tags[via] ??= new Set()).add(m.ruleId)
+      }
+    }
+  }
+  for (const [id, set] of Object.entries(tags)) if (marks[id]) marks[id] = { ...marks[id], tag: [...set].join(', ') }
+  return ringMarks(marks, o)
+}
+
+/** Đồ thị: chỉ các nút tệp được tô. */
+export function compareMarksGraph(states: Record<string, NodeState>, o: CompareOpts): GMarks {
+  const nodes: Marks = {}
+  for (const [id, st] of Object.entries(states)) nodes[id] = stateMark(st)
+  return { nodes: ringMarks(nodes, o), edges: {} }
 }

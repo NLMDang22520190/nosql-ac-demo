@@ -2,16 +2,18 @@
   "id": "document",
   "title": "Document (kiểu MongoDB)",
   "kind": "document",
-  "description": "Collection nhanvien chứa các document phòng ban, collection tailieu chứa các document bộ phận. Chủ thể (nhân viên) và đối tượng (tệp) nằm cùng một CSDL, đúng giả định của bài. Chỉ có luật cho phép: việc gì không có luật phủ thì chưa được cấp quyền.",
+  "description": "Theo Fig. 8 của bài: Database CSDL_NoiBo, một Collection CongTyA (cả công ty), mỗi Document là một phòng ban (phong_*, chứa nhân viên) hoặc một bộ phận (bophan_*, chứa tệp). Chủ thể và đối tượng nằm cùng một CSDL, đúng giả định của bài. Chỉ có luật cho phép: việc gì không có luật phủ thì chưa được cấp quyền.",
   "subjectRoots": [
-    "CongTyA/nhanvien"
+    "CSDL_NoiBo/CongTyA/phong_KeToan",
+    "CSDL_NoiBo/CongTyA/phong_NhanSu"
   ],
   "objectRoots": [
-    "CongTyA/tailieu"
+    "CSDL_NoiBo/CongTyA/bophan_TaiChinh",
+    "CSDL_NoiBo/CongTyA/bophan_NhanSu"
   ],
   "data": {
-    "CongTyA": {
-      "nhanvien": [
+    "CSDL_NoiBo": {
+      "CongTyA": [
         {
           "_id": "phong_KeToan",
           "nhom_thue": [
@@ -27,9 +29,7 @@
           "nhom_tuyendung": [
             "Dung"
           ]
-        }
-      ],
-      "tailieu": [
+        },
         {
           "_id": "bophan_TaiChinh",
           "chinhanh_HN": [
@@ -53,97 +53,97 @@
     {
       "id": "R1",
       "subjectAttrs": [
-        "CongTyA/nhanvien/phong_KeToan/nhom_thue"
+        "CSDL_NoiBo/CongTyA/phong_KeToan/nhom_thue"
       ],
       "objectAttrs": [],
-      "objectLeaf": "CongTyA/tailieu/bophan_TaiChinh/chinhanh_HN/baocao_Q3.pdf",
+      "objectLeaf": "CSDL_NoiBo/CongTyA/bophan_TaiChinh/chinhanh_HN/baocao_Q3.pdf",
       "actions": [
         "read"
       ],
       "permission": "allow",
-      "database": "CongTyA",
+      "database": "CSDL_NoiBo",
       "note": "Nhóm thuế đọc riêng báo cáo Q3 (một nút lá ở phía đối tượng)"
     },
     {
       "id": "R2",
       "subjectAttrs": [
-        "CongTyA/nhanvien/phong_KeToan/nhom_kiemtoan"
+        "CSDL_NoiBo/CongTyA/phong_KeToan/nhom_kiemtoan"
       ],
       "objectAttrs": [
-        "CongTyA/tailieu/bophan_TaiChinh/chinhanh_HN"
+        "CSDL_NoiBo/CongTyA/bophan_TaiChinh/chinhanh_HN"
       ],
       "actions": [
         "read",
         "write"
       ],
       "permission": "allow",
-      "database": "CongTyA",
+      "database": "CSDL_NoiBo",
       "note": "Nhóm kiểm toán đọc và ghi tệp chi nhánh Hà Nội của Tài chính"
     },
     {
       "id": "R3",
       "subjectAttrs": [
-        "CongTyA/nhanvien/phong_NhanSu"
+        "CSDL_NoiBo/CongTyA/phong_NhanSu"
       ],
       "objectAttrs": [
-        "CongTyA/tailieu/bophan_NhanSu"
+        "CSDL_NoiBo/CongTyA/bophan_NhanSu"
       ],
       "actions": [
         "read"
       ],
       "permission": "allow",
-      "database": "CongTyA",
+      "database": "CSDL_NoiBo",
       "note": "Phòng Nhân sự đọc tệp của bộ phận Nhân sự"
     }
   ],
   "scenarios": [
     {
       "title": "An đọc báo cáo Q3 (luật R1)",
-      "subject": "CongTyA/nhanvien/phong_KeToan/nhom_thue/An",
+      "subject": "CSDL_NoiBo/CongTyA/phong_KeToan/nhom_thue/An",
       "action": "read",
-      "object": "CongTyA/tailieu/bophan_TaiChinh/chinhanh_HN/baocao_Q3.pdf",
+      "object": "CSDL_NoiBo/CongTyA/bophan_TaiChinh/chinhanh_HN/baocao_Q3.pdf",
       "expect": "allow"
     },
     {
       "title": "An ghi báo cáo Q3: chưa được cấp, vì không có luật cho phép ghi nào phủ",
-      "subject": "CongTyA/nhanvien/phong_KeToan/nhom_thue/An",
+      "subject": "CSDL_NoiBo/CongTyA/phong_KeToan/nhom_thue/An",
       "action": "write",
-      "object": "CongTyA/tailieu/bophan_TaiChinh/chinhanh_HN/baocao_Q3.pdf",
+      "object": "CSDL_NoiBo/CongTyA/bophan_TaiChinh/chinhanh_HN/baocao_Q3.pdf",
       "expect": "not-granted"
     },
     {
       "title": "An đọc ngân sách 2027: chưa được cấp, vì R1 chỉ nêu báo cáo Q3",
-      "subject": "CongTyA/nhanvien/phong_KeToan/nhom_thue/An",
+      "subject": "CSDL_NoiBo/CongTyA/phong_KeToan/nhom_thue/An",
       "action": "read",
-      "object": "CongTyA/tailieu/bophan_TaiChinh/chinhanh_HN/ngansach_2027.xlsx",
+      "object": "CSDL_NoiBo/CongTyA/bophan_TaiChinh/chinhanh_HN/ngansach_2027.xlsx",
       "expect": "not-granted"
     },
     {
       "title": "Chi (kiểm toán) ghi tệp Hà Nội (luật R2, kế thừa xuống tận value)",
-      "subject": "CongTyA/nhanvien/phong_KeToan/nhom_kiemtoan/Chi",
+      "subject": "CSDL_NoiBo/CongTyA/phong_KeToan/nhom_kiemtoan/Chi",
       "action": "write",
-      "object": "CongTyA/tailieu/bophan_TaiChinh/chinhanh_HN/baocao_Q3.pdf",
+      "object": "CSDL_NoiBo/CongTyA/bophan_TaiChinh/chinhanh_HN/baocao_Q3.pdf",
       "expect": "allow"
     },
     {
       "title": "Chi đọc báo cáo HCM: chưa được cấp, vì R2 chỉ phủ chi nhánh HN",
-      "subject": "CongTyA/nhanvien/phong_KeToan/nhom_kiemtoan/Chi",
+      "subject": "CSDL_NoiBo/CongTyA/phong_KeToan/nhom_kiemtoan/Chi",
       "action": "read",
-      "object": "CongTyA/tailieu/bophan_TaiChinh/chinhanh_HCM/baocao_HCM_Q3.pdf",
+      "object": "CSDL_NoiBo/CongTyA/bophan_TaiChinh/chinhanh_HCM/baocao_HCM_Q3.pdf",
       "expect": "not-granted"
     },
     {
       "title": "Dũng đọc bảng lương (luật R3)",
-      "subject": "CongTyA/nhanvien/phong_NhanSu/nhom_tuyendung/Dung",
+      "subject": "CSDL_NoiBo/CongTyA/phong_NhanSu/nhom_tuyendung/Dung",
       "action": "read",
-      "object": "CongTyA/tailieu/bophan_NhanSu/chinhanh_HN/luong_T10.xlsx",
+      "object": "CSDL_NoiBo/CongTyA/bophan_NhanSu/chinhanh_HN/luong_T10.xlsx",
       "expect": "allow"
     },
     {
       "title": "Dũng đọc báo cáo Q3: chưa được cấp, vì không có luật cho phép nào phủ",
-      "subject": "CongTyA/nhanvien/phong_NhanSu/nhom_tuyendung/Dung",
+      "subject": "CSDL_NoiBo/CongTyA/phong_NhanSu/nhom_tuyendung/Dung",
       "action": "read",
-      "object": "CongTyA/tailieu/bophan_TaiChinh/chinhanh_HN/baocao_Q3.pdf",
+      "object": "CSDL_NoiBo/CongTyA/bophan_TaiChinh/chinhanh_HN/baocao_Q3.pdf",
       "expect": "not-granted"
     }
   ]

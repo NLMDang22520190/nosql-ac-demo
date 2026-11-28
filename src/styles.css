@@ -299,3 +299,24 @@ g[data-node]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2p
 .json-box { margin: 8px 10px 10px; }
 .tuple-json { margin: 6px 0 0; padding: 10px 12px; background: var(--deep); color: #E6ECF7; border-radius: 4px; font: 12px/1.55 'JetBrains Mono', ui-monospace, monospace; overflow-x: auto; white-space: pre; }
 .tuple-json:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Trang so sánh: hai hình cạnh nhau, xếp chồng khi màn hẹp */
+.legend-bar .fill.none { background: rgba(138,150,171,0.3); }
+.canvas.compare { overflow: hidden; }
+.cmp-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.cmp-pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.cmp-pane + .cmp-pane { border-left: 1px solid var(--line); }
+.cmp-title { font-size: 15px; color: var(--deep); padding: 8px 14px 6px; }
+.cmp-title small { font: 400 12px var(--font); color: var(--muted); margin-left: 6px; }
+.cmp-pane .viz-bar { padding: 4px 10px; }
+.cmp-pane .viz-tip { display: none; }
+.cmp-who { display: grid; gap: 12px; }
+.chip.part { border-color: var(--allow); border-style: dashed; color: #086B49; background: #F2FAF6; cursor: default; }
+.cmp-note { padding: 24px; color: var(--muted); }
+@media (max-width: 1180px) {
+  .canvas.compare { overflow: visible; }
+  .cmp-grid { grid-template-columns: 1fr; }
+  .cmp-pane + .cmp-pane { border-left: 0; border-top: 1px solid var(--line); }
+  .cmp-pane .viz-scroll { max-height: 55vh; }
+  .cmp-title small { display: block; margin-left: 0; }
+}

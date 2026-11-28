@@ -82,7 +82,7 @@ export function TreeView({ model, marks = {}, selected = [], onSelect, subjectRo
               {role === 'O' && <rect x={BW - 12.5} y={BH / 2 - 1.5} width={7} height={7} rx={1} fill="#D9650B"><title>Vùng đối tượng</title></rect>}
               <text x={9} y={BH / 2 + 6} fontSize={12} fontWeight={mk?.bold || isSel || focus === id ? 700 : 400} fill="#17202E">{label}</text>
               {mk?.tag && <text x={BW} y={-4} fontSize={10} fill="#17202E" textAnchor="end" fontWeight={700}>{mk.tag}</text>}
-              {ring && <rect x={-3} y={-3} width={BW + 6} height={BH + 6} rx={5} fill="none" stroke={ring} strokeWidth={isSel || focus === id ? 3 : 2.5} />}
+              {ring && <rect x={-3} y={-3} width={BW + 6} height={BH + 6} rx={5} fill="none" stroke={ring} strokeWidth={isSel || focus === id ? 3 : 2.5} strokeDasharray={mk?.dash && !isSel ? '6 3' : undefined} />}
             </g>
           )
         })}

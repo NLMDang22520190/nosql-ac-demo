@@ -1,8 +1,16 @@
 /** Chú giải cho hình: nói rõ các chấm, viền và màu nền nghĩa là gì. */
-export function Legend({ kind, overlay }: { kind: 'tree' | 'graph'; overlay: boolean }) {
+export function Legend({ kind, overlay }: { kind: 'tree' | 'graph' | 'compare'; overlay: boolean }) {
   return (
     <div className="legend-bar" aria-label="Chú giải">
-      {kind === 'tree' ? (
+      {kind === 'compare' ? (
+        <>
+          <span className="lg"><i className="fill ok" />Lục đậm: được hết các tệp bên dưới</span>
+          <span className="lg"><i className="fill ok soft" />Lục nhạt: được một phần</span>
+          <span className="lg"><i className="fill none" />Xám: chưa được cấp</span>
+          <span className="lg"><i className="ring subject" />Viền xanh dương: chủ thể (nét đứt: chủ thể chỉ được một phần của nút đang hỏi)</span>
+          <span className="lg"><i className="ring object" />Viền cam: nút đang hỏi</span>
+        </>
+      ) : kind === 'tree' ? (
         <>
           <span className="lg"><i className="dot subject" />Chấm tròn xanh dương: nút thuộc vùng <b>chủ thể</b> (người dùng)</span>
           <span className="lg"><i className="dot object" />Ô vuông cam: nút thuộc vùng <b>đối tượng</b> (tệp, dữ liệu)</span>
@@ -22,7 +30,7 @@ export function Legend({ kind, overlay }: { kind: 'tree' | 'graph'; overlay: boo
           <span className="lg"><i className="edge ok" />Nét đứt: luật cho phép. Cạnh <code>can read</code> (hoặc write, delete) nằm sẵn trong dữ liệu, nhãn <code>G1: đọc</code> là luật vẽ từ nút chủ thể tới nút đối tượng</span>
         </>
       )}
-      {overlay && (
+      {overlay && kind !== 'compare' && (
         <>
           <span className="lg"><i className="ring subject" />Viền xanh dương: nút chủ thể của luật hoặc của đường đi</span>
           <span className="lg"><i className="ring object" />Viền cam: nút đối tượng</span>

@@ -10,6 +10,7 @@ import { GraphView } from './ui/GraphView'
 import { Legend } from './ui/Legend'
 import { KIND_VI, LoadTab } from './ui/LoadTab'
 import { decisionMarksGraph, decisionMarksTree, ruleLinksGraph, ruleMarksGraph, ruleMarksTree, type GMarks, type Marks } from './ui/marks'
+import { ComparePanes, useCompare } from './ui/ComparePanes'
 import { CompareTab, SafetyTab, ViewTab, type AuditEntry } from './ui/MoreTabs'
 import { emptyDraft, RulesTab, type Draft } from './ui/RulesTab'
 import { TreeView } from './ui/TreeView'
@@ -28,7 +29,7 @@ const EXTRA: { id: TabId; label: string }[] = [
   { id: 'compare', label: 'So sánh và truy vấn ngược' },
   { id: 'safety', label: 'An toàn và nhật ký' },
 ]
-const WIDE: TabId[] = ['view', 'compare', 'safety']
+const WIDE: TabId[] = ['view', 'safety']
 
 interface Applied { ds: Dataset; detection: Detection; sample?: Sample }
 
@@ -55,13 +56,15 @@ export function App() {
   const [audit, setAudit] = useState<AuditEntry[]>([])
   const [viewUser, setViewUser] = useState('')
   const [collapsed, setCollapsed] = useState(false)
+  const [cmpSubject, setCmpSubject] = useState('')
+  const [asked, setAsked] = useState('')
 
   const { ds, detection, sample } = applied
   const allRules = useMemo(() => [...ds.edgeRules, ...rules], [ds, rules])
 
   const resetSelections = () => {
     setFocusId(undefined); setStep(0); setDraft(emptyDraft()); setFocusRule(undefined)
-    setSubject(''); setObject(''); setResult(null); setViewUser('')
+    setSubject(''); setObject(''); setResult(null); setViewUser(''); setCmpSubject(''); setAsked('')
   }
   const applySample = (s: Sample) => {
     setApplied(fromSample(s)); setText(pretty(s.data)); setRules(s.rules); setForceKind(''); setErr(''); resetSelections()
@@ -80,7 +83,7 @@ export function App() {
   }
   const setRoots = (s: string[], o: string[]) => {
     setApplied({ ...applied, ds: makeDataset(ds.data, ds.kind, s, o) })
-    setSubject(''); setObject(''); setResult(null)
+    setSubject(''); setObject(''); setResult(null); setCmpSubject(''); setAsked('')
   }
 
   const inRoots = (id: string, roots: string[]) => roots.some((r) => id === r || id.startsWith(r + '/'))
@@ -130,6 +133,10 @@ export function App() {
     setSubject(sc.subject); setObject(sc.object); setAction(sc.action)
     record(sc.subject, sc.action, sc.object)
   }
+
+  const cmpUser = ds.subjects.includes(cmpSubject) ? cmpSubject : ds.subjects[0] ?? ''
+  const cmp = useCompare(ds, allRules, cmpUser, action, asked)
+  const compareOn = tab === 'compare' && !(ds.graph && allRules.length === 0)
 
   const steps = ds.tree ? ds.tree.steps : ds.graph!.steps
   const curStep = steps[Math.min(step, steps.length - 1)]
@@ -195,22 +202,26 @@ export function App() {
         </ul>
       </nav>
       {!wide && (
-        <main className="canvas">
+        <main className={'canvas' + (compareOn ? ' compare' : '')}>
           <header className="canvas-head">
             <div>
               <h2>{sample ? sample.title : 'Dữ liệu của bạn'}</h2>
               <p>{KIND_VI[ds.kind]}, {countLabel}</p>
             </div>
             <p className="canvas-hint">
-              {tab === 'rules' ? 'Bấm nút trên hình để thêm vào luật' : tab === 'check' ? 'Bấm nút để chọn chủ thể hoặc đối tượng' : tab === 'explain' ? 'Nút mờ là nút chưa được tạo' : 'Bấm một nút để xem chi tiết'}
+              {tab === 'compare' ? 'Bấm nút phía đối tượng để hỏi: ai được truy cập nút này?' : tab === 'rules' ? 'Bấm nút trên hình để thêm vào luật' : tab === 'check' ? 'Bấm nút để chọn chủ thể hoặc đối tượng' : tab === 'explain' ? 'Nút mờ là nút chưa được tạo' : 'Bấm một nút để xem chi tiết'}
             </p>
           </header>
-          {ds.tree ? (
+          {compareOn ? (
+            <ComparePanes ds={ds} rules={allRules} subject={cmpUser} action={action} asked={asked} setAsked={setAsked} cmp={cmp} />
+          ) : tab === 'compare' ? (
+            <div className="cmp-note"><p>Mẫu này chỉ để xem (Phụ lục A của bài), chưa có luật hay kịch bản nên chưa có gì để so sánh.</p></div>
+          ) : ds.tree ? (
             <TreeView model={ds.tree} marks={treeMarks} selected={selectedNodes} onSelect={onNode} subjectRoots={ds.subjectRoots} objectRoots={ds.objectRoots} focus={focus} />
           ) : (
             <GraphView graph={ds.graph!} marks={graphMarks} links={tab === 'rules' ? ruleLinksGraph(allRules, focusRule) : undefined} selected={selectedNodes} focus={focus} onSelect={onNode} visible={visible} />
           )}
-          <Legend kind={ds.tree ? 'tree' : 'graph'} overlay={tab === 'rules' || tab === 'check'} />
+          <Legend kind={compareOn ? 'compare' : ds.tree ? 'tree' : 'graph'} overlay={tab === 'rules' || tab === 'check'} />
         </main>
       )}
       <div className="inspector-wrap">
@@ -227,7 +238,7 @@ export function App() {
         {tab === 'rules' && <RulesTab ds={ds} rules={rules} setRules={setRules} draft={draft} setDraft={setDraft} side={side} setSide={setSide} focusRule={focusRule} setFocusRule={setFocusRule} resetRules={() => setRules(sample?.rules ?? [])} />}
         {tab === 'check' && <CheckTab ds={ds} subject={subject} object={object} setSubject={(s) => { setSubject(s); setResult(null) }} setObject={(o) => { setObject(o); setResult(null) }} action={action} setAction={(a) => { setAction(a); setResult(null) }} result={result} run={run} scenarios={sample?.scenarios ?? []} runScenario={runScenario} />}
         {tab === 'view' && <ViewTab ds={ds} rules={allRules} user={viewUser} setUser={setViewUser} action={action} setAction={setAction} />}
-        {tab === 'compare' && <CompareTab ds={ds} rules={allRules} action={action} setAction={setAction} />}
+        {tab === 'compare' && <CompareTab ds={ds} rules={allRules} subject={cmpUser} setSubject={(s) => { setCmpSubject(s) }} action={action} setAction={setAction} asked={asked} cmp={cmp} />}
         {tab === 'safety' && <SafetyTab audit={audit} clear={() => setAudit([])} />}
         </div>
       </aside>

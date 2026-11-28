@@ -3,7 +3,7 @@ import type { Dataset } from '../core/dataset'
 import { scanInjection } from '../core/guard'
 import { decide, actionVi } from '../core/rules'
 import type { Action, Rule } from '../core/types'
-import { accessMatrix, whoCan } from '../core/view'
+import type { Compare } from './ComparePanes'
 import { ACTIONS, nodeLabel, shortLabel } from './util'
 
 export interface AuditEntry { t: string; subject: string; action: Action; object: string; outcome: string; rules: string[] }
@@ -65,58 +65,55 @@ export function ViewTab({ ds, rules, user, setUser, action, setAction }: { ds: D
   )
 }
 
-/** B1 + B2. */
-export function CompareTab({ ds, rules, action, setAction }: { ds: Dataset; rules: Rule[]; action: Action; setAction: (a: Action) => void }) {
-  const [obj, setObj] = useState('')
-  const matrix = accessMatrix(ds.space, rules, ds.subjects, ds.objects, action)
-  const cell = (s: string, o: string) => matrix.cells.find((c) => c.subject === s && c.object === o)!
-  const who = obj ? whoCan(ds.space, rules, ds.subjects, action, obj) : null
+/** B1 + B2: so sánh mức database với tuple trên hình, và truy vấn ngược theo nút được bấm. */
+export function CompareTab({ ds, rules, subject, setSubject, action, setAction, asked, cmp }: { ds: Dataset; rules: Rule[]; subject: string; setSubject: (s: string) => void; action: Action; setAction: (a: Action) => void; asked: string; cmp: Compare }) {
+  if (ds.graph && rules.length === 0) {
+    return (
+      <div className="stack">
+        <section>
+          <h3>So sánh và truy vấn ngược</h3>
+          <p className="hint">Mẫu này chỉ để xem (Phụ lục A của bài): chưa có luật hay kịch bản nên chưa có gì để so sánh. Hãy chọn một mẫu có luật như Document, Wide-column, Key-value hoặc Graph.</p>
+        </section>
+      </div>
+    )
+  }
+  const { summary, who } = cmp
+  const list = (title: string, ids: string[], cls: string) => (
+    <div>
+      <h4>{title} ({ids.length})</h4>
+      <div className="chips">{ids.map((s) => <span key={s} className={'chip ' + cls}>{shortLabel(ds, s)}</span>)}{!ids.length && <span className="hint">Không ai.</span>}</div>
+    </div>
+  )
   return (
-    <div className="stack wide">
+    <div className="stack">
       <section>
-        <h3>Phân quyền mức database và phân quyền theo tuple</h3>
-        <p className="hint">Thực trạng (mục 3.3, 4.1): NoSQL thường chỉ phân quyền cả database, ai có vai trò thì thấy mọi thứ. Bên phải là kết quả khi dùng luật tuple trên cùng dữ liệu.</p>
+        <h3>So sánh và truy vấn ngược</h3>
+        <p className="hint">
+          Thực trạng (mục 3.3, 4.1): NoSQL thường chỉ phân quyền cả database, ai có vai trò thì thấy mọi thứ, như hình bên trái. Hình bên phải là kết quả khi dùng luật tuple trên cùng dữ liệu.
+          Màu lục đậm: được hết. Lục nhạt: được một phần các tệp bên dưới. Xám: chưa được cấp. Viền xanh dương: chủ thể. Viền cam: nút đang hỏi.
+        </p>
+        <label className="field"><span>Chủ thể</span>
+          <select value={subject} onChange={(e) => setSubject(e.target.value)}>
+            {ds.subjects.map((id) => <option key={id} value={id}>{nodeLabel(ds, id)}</option>)}
+          </select>
+        </label>
         <ActionSeg action={action} setAction={setAction} />
-        <p className="big-line">Mức database cho phép <b>{matrix.cells.length}</b> / {matrix.cells.length} cặp. Luật tuple chỉ cho <b>{matrix.tupleAllowed}</b>. Mức database cấp thừa <b className="no-text">{matrix.overGranted}</b> cặp.</p>
-        <div className="two">
-          {[false, true].map((tuple) => (
-            <div key={String(tuple)}>
-              <h4>{tuple ? 'Theo tuple' : 'Mức database'}</h4>
-              <div className="table-scroll">
-                <table className="matrix">
-                  <thead><tr><th />{ds.objects.map((o) => <th key={o}><span title={nodeLabel(ds, o)}>{shortLabel(ds, o)}</span></th>)}</tr></thead>
-                  <tbody>
-                    {ds.subjects.map((s) => (
-                      <tr key={s}>
-                        <th scope="row">{shortLabel(ds, s)}</th>
-                        {ds.objects.map((o) => {
-                          const c = cell(s, o)
-                          const v = tuple ? c.tuple : c.db
-                          return <td key={o} className={v ? 'ok' : 'no'}>{v ? 'được' : 'chưa cấp'}</td>
-                        })}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ))}
-        </div>
+        <p className="big-line">
+          Mức database cho <b>{shortLabel(ds, subject)}</b> {summary.databaseLevel} / {summary.total} đối tượng, tuple cho <b>{summary.tuple}</b>, cấp thừa <b className="no-text">{summary.overGranted}</b>.
+        </p>
       </section>
       <section>
         <h3>Ai được truy cập nút này?</h3>
-        <p className="hint">Trong NoSQL gốc rất khó trả lời câu này (mục 3.2). Khi có luật dạng nút, hệ thống chỉ cần thử từng chủ thể.</p>
-        <label className="field inline"><span>Đối tượng</span>
-          <select value={obj} onChange={(e) => setObj(e.target.value)}>
-            <option value="">Chọn đối tượng</option>
-            {ds.objects.map((o) => <option key={o} value={o}>{nodeLabel(ds, o)}</option>)}
-          </select>
-        </label>
-        {who && (
-          <div className="two">
-            <div><h4>Được {actionVi(action)} ({who.allowed.length})</h4><div className="chips">{who.allowed.map((s) => <span key={s} className="chip ok">{shortLabel(ds, s)}</span>)}{!who.allowed.length && <span className="hint">Không ai.</span>}</div></div>
-            <div><h4>Chưa được cấp ({who.denied.length})</h4><div className="chips">{who.denied.map((s) => <span key={s} className="chip no">{shortLabel(ds, s)}</span>)}{!who.denied.length && <span className="hint">Không ai.</span>}</div></div>
-          </div>
+        <p className="hint">Mục 3.2: trong NoSQL gốc rất khó trả lời câu này. Bấm một nút phía đối tượng (tệp, hoặc nút giữa như chi nhánh, bộ phận) trên một trong hai hình, hệ thống thử từng chủ thể trên các tệp nằm dưới nút đó.</p>
+        {!cmp.askedOk || !who ? <p className="hint">Chưa chọn nút nào.</p> : (
+          <>
+            <p className="big-line">Nút đang hỏi: <b>{nodeLabel(ds, asked)}</b> ({cmp.askedLeaves.length} đối tượng, quyền {actionVi(action).toLowerCase()})</p>
+            <div className="cmp-who">
+              {list('Được hết', who.all, 'ok')}
+              {list('Một phần', who.some, 'part')}
+              {list('Chưa được cấp', who.none, 'no')}
+            </div>
+          </>
         )}
       </section>
     </div>
