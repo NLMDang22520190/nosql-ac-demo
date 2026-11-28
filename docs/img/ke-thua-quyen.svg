@@ -14,13 +14,11 @@
 <rect x="0" y="382" width="1120" height="90" fill="rgba(255,255,255,0.6)"/>
 <text x="16" y="422" font-size="15" fill="#A5BEDB" font-weight="700" text-anchor="start" font-family="'Bricolage Grotesque','Segoe UI',sans-serif">Tầng 5</text>
 <text x="16" y="440" font-size="12" fill="#5B6678" font-weight="400" text-anchor="start" >Value</text>
-<path d="M620,74 C620,105 330,105 330,136" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
-<path d="M620,74 C620,105 870,105 870,136" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
-<path d="M330,164 C330,195 330,195 330,226" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
+<path d="M620,74 C620,105 620,105 620,136" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
+<path d="M620,164 C620,195 330,195 330,226" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
+<path d="M620,164 C620,195 827,195 827,226" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
 <path d="M330,254 C330,285 330,285 330,316" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
 <path d="M330,344 C330,375 330,375 330,406" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
-<path d="M870,164 C870,195 827,195 827,226" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
-<path d="M870,164 C870,195 1030,195 1030,226" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
 <path d="M827,254 C827,285 715,285 715,316" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
 <path d="M827,254 C827,285 940,285 940,316" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
 <path d="M715,344 C715,375 640,375 640,406" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
@@ -28,22 +26,16 @@
 <path d="M940,344 C940,375 940,375 940,406" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
 <rect x="551.0" y="46" width="138" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
 <rect x="551.0" y="46" width="138" height="4" rx="1.5" fill="#1B2B4B"/>
-<text x="620" y="66" font-size="12" fill="#17202E" font-weight="500" text-anchor="middle" >CongTyA</text>
-<rect x="261.0" y="136" width="138" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
-<rect x="261.0" y="136" width="138" height="4" rx="1.5" fill="#2F4A7D"/>
-<text x="330" y="156" font-size="12" fill="#17202E" font-weight="500" text-anchor="middle" >nhanvien</text>
-<rect x="801.0" y="136" width="138" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
-<rect x="801.0" y="136" width="138" height="4" rx="1.5" fill="#2F4A7D"/>
-<text x="870" y="156" font-size="12" fill="#17202E" font-weight="500" text-anchor="middle" >tailieu</text>
+<text x="620" y="66" font-size="12" fill="#17202E" font-weight="500" text-anchor="middle" >CSDL_NoiBo</text>
+<rect x="551.0" y="136" width="138" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
+<rect x="551.0" y="136" width="138" height="4" rx="1.5" fill="#2F4A7D"/>
+<text x="620" y="156" font-size="12" fill="#17202E" font-weight="500" text-anchor="middle" >CongTyA</text>
 <rect x="261.0" y="226" width="138" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
 <rect x="261.0" y="226" width="138" height="4" rx="1.5" fill="#4A6FA5"/>
 <text x="330" y="246" font-size="12" fill="#17202E" font-weight="500" text-anchor="middle" >phong_KeToan</text>
 <rect x="758.0" y="226" width="138" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
 <rect x="758.0" y="226" width="138" height="4" rx="1.5" fill="#4A6FA5"/>
 <text x="827" y="246" font-size="12" fill="#17202E" font-weight="500" text-anchor="middle" >bophan_TaiChinh</text>
-<rect x="961.0" y="226" width="138" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
-<rect x="961.0" y="226" width="138" height="4" rx="1.5" fill="#4A6FA5"/>
-<text x="1030" y="246" font-size="12" fill="#17202E" font-weight="500" text-anchor="middle" >bophan_NhanSu</text>
 <rect x="261.0" y="316" width="138" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
 <rect x="261.0" y="316" width="138" height="28" rx="3" fill="#0E9F6E" opacity="0.6"/>
 <rect x="261.0" y="316" width="138" height="4" rx="1.5" fill="#7497C4"/>

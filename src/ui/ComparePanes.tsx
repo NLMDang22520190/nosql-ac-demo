@@ -15,7 +15,7 @@ export function useCompare(ds: Dataset, rules: Rule[], subject: string, action: 
     else for (const o of ds.objects) states[o] = decide(ds.space, rules, subject, action, o).allowed ? 'all' : 'none'
     const dbStates: Record<string, NodeState> = {}
     for (const id of Object.keys(states)) dbStates[id] = 'all'
-    const askedOk = !!asked && asked in states
+    const askedOk = !!asked && Object.hasOwn(states, asked)
     const askedLeaves = !askedOk ? [] : ds.tree ? leavesUnder(ds.tree, asked, ds.objects) : [asked]
     const who = askedOk ? whoCanNode(ds.space, rules, ds.subjects, action, askedLeaves) : null
     const summary = subjectSummary(ds.space, rules, subject, action, ds.objects)
@@ -27,7 +27,7 @@ export type Compare = ReturnType<typeof useCompare>
 
 /** Hai hình cạnh nhau: mức database (thực trạng) và theo tuple, cùng một chủ thể và hành động. */
 export function ComparePanes({ ds, rules, subject, action, asked, setAsked, cmp }: { ds: Dataset; rules: Rule[]; subject: string; action: Action; asked: string; setAsked: (id: string) => void; cmp: Compare }) {
-  const select = (id: string) => { if (id in cmp.states) setAsked(id) }
+  const select = (id: string) => { if (Object.hasOwn(cmp.states, id)) setAsked(id) }
   const dbTree = useMemo(() => (ds.tree ? compareMarksDb(cmp.dbStates, cmp.opts) : undefined), [ds, cmp])
   const tupleTree = useMemo(() => (ds.tree ? compareMarksTuple(cmp.states, ds.space, rules, subject, action, ds.objects, cmp.opts) : undefined), [ds, cmp, rules, subject, action])
   const dbGraph = useMemo(() => (ds.graph ? compareMarksGraph(cmp.dbStates, cmp.opts) : undefined), [ds, cmp])

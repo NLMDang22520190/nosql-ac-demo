@@ -2,24 +2,24 @@
 <text x="16" y="24" font-size="13" fill="#17202E" font-weight="700" text-anchor="start" >JSON đầu vào (rút gọn từ samples/document.json)</text>
 <text x="16" y="44" font-size="12.5" fill="#5B6678" font-weight="400" text-anchor="start" >Mỗi khóa hoặc giá trị trong JSON thành một nút. Tầng của nút do vị trí lồng nhau quyết định.</text>
 <text x="130" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">{ "</text>
-<rect x="157.0" y="70" width="77.0" height="28" rx="4" fill="#1B2B4B"/>
-<text x="195.5" y="90" font-size="15" fill="#fff" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">CongTyA</text>
-<text x="234.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">": { "</text>
-<rect x="288.0" y="70" width="86.0" height="28" rx="4" fill="#2F4A7D"/>
-<text x="331.0" y="90" font-size="15" fill="#fff" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">nhanvien</text>
-<text x="374.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">": [ { "_id": "</text>
-<rect x="509.0" y="70" width="122.0" height="28" rx="4" fill="#4A6FA5"/>
-<text x="570.0" y="90" font-size="15" fill="#fff" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">phong_KeToan</text>
-<text x="631.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">", "</text>
-<rect x="667.0" y="70" width="95.0" height="28" rx="4" fill="#7497C4"/>
-<text x="714.5" y="90" font-size="15" fill="#fff" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">nhom_thue</text>
-<text x="762.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">": ["</text>
-<rect x="807.0" y="70" width="32.0" height="28" rx="4" fill="#A5BEDB"/>
-<text x="823.0" y="90" font-size="15" fill="#17202E" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">An</text>
-<text x="839.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">", "</text>
-<rect x="875.0" y="70" width="50.0" height="28" rx="4" fill="#A5BEDB"/>
-<text x="900.0" y="90" font-size="15" fill="#17202E" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">Binh</text>
-<text x="925.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">"] } ] } }</text>
+<rect x="157.0" y="70" width="104.0" height="28" rx="4" fill="#1B2B4B"/>
+<text x="209.0" y="90" font-size="15" fill="#fff" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">CSDL_NoiBo</text>
+<text x="261.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">": { "</text>
+<rect x="315.0" y="70" width="77.0" height="28" rx="4" fill="#2F4A7D"/>
+<text x="353.5" y="90" font-size="15" fill="#fff" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">CongTyA</text>
+<text x="392.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">": [ { "_id": "</text>
+<rect x="527.0" y="70" width="122.0" height="28" rx="4" fill="#4A6FA5"/>
+<text x="588.0" y="90" font-size="15" fill="#fff" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">phong_KeToan</text>
+<text x="649.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">", "</text>
+<rect x="685.0" y="70" width="95.0" height="28" rx="4" fill="#7497C4"/>
+<text x="732.5" y="90" font-size="15" fill="#fff" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">nhom_thue</text>
+<text x="780.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">": ["</text>
+<rect x="825.0" y="70" width="32.0" height="28" rx="4" fill="#A5BEDB"/>
+<text x="841.0" y="90" font-size="15" fill="#17202E" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">An</text>
+<text x="857.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">", "</text>
+<rect x="893.0" y="70" width="50.0" height="28" rx="4" fill="#A5BEDB"/>
+<text x="918.0" y="90" font-size="15" fill="#17202E" font-weight="600" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace">Binh</text>
+<text x="943.0" y="90" font-size="15" fill="#5B6678" font-weight="400" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace" xml:space="preserve">"] } ] } }</text>
 <rect x="0" y="136" width="1090" height="70" fill="rgba(255,255,255,0.6)"/>
 <text x="16" y="168" font-size="15" fill="#1B2B4B" font-weight="700" text-anchor="start" font-family="'Bricolage Grotesque','Segoe UI',sans-serif">Tầng 1</text>
 <text x="16" y="186" font-size="12" fill="#5B6678" font-weight="400" text-anchor="start" >Database</text>
@@ -35,33 +35,33 @@
 <rect x="0" y="416" width="1090" height="70" fill="rgba(255,255,255,0.6)"/>
 <text x="16" y="448" font-size="15" fill="#A5BEDB" font-weight="700" text-anchor="start" font-family="'Bricolage Grotesque','Segoe UI',sans-serif">Tầng 5</text>
 <text x="16" y="466" font-size="12" fill="#5B6678" font-weight="400" text-anchor="start" >Value</text>
-<path d="M195.5,184 C195.5,206 331.0,204 331.0,226" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
-<path d="M331.0,254 C331.0,276 570.0,274 570.0,296" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
-<path d="M570.0,324 C570.0,346 714.5,344 714.5,366" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
-<path d="M714.5,394 C714.5,416 639.5,414 639.5,436" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
-<path d="M714.5,394 C714.5,416 789.5,414 789.5,436" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
-<rect x="133.5" y="156" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
-<rect x="133.5" y="156" width="124" height="4" rx="1.5" fill="#1B2B4B"/>
-<text x="195.5" y="176" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >CongTyA</text>
-<rect x="269.0" y="226" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
-<rect x="269.0" y="226" width="124" height="4" rx="1.5" fill="#2F4A7D"/>
-<text x="331.0" y="246" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >nhanvien</text>
-<rect x="508.0" y="296" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
-<rect x="508.0" y="296" width="124" height="4" rx="1.5" fill="#4A6FA5"/>
-<text x="570.0" y="316" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >phong_KeToan</text>
-<rect x="652.5" y="366" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
-<rect x="652.5" y="366" width="124" height="4" rx="1.5" fill="#7497C4"/>
-<text x="714.5" y="386" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >nhom_thue</text>
-<rect x="577.5" y="436" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
-<rect x="577.5" y="436" width="124" height="4" rx="1.5" fill="#A5BEDB"/>
-<text x="639.5" y="456" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >An</text>
-<rect x="727.5" y="436" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
-<rect x="727.5" y="436" width="124" height="4" rx="1.5" fill="#A5BEDB"/>
-<text x="789.5" y="456" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >Binh</text>
-<path d="M195.5,100 L195.5,152" fill="none" stroke="#1B2B4B" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
-<path d="M331.0,100 L331.0,222" fill="none" stroke="#2F4A7D" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
-<path d="M570.0,100 L570.0,292" fill="none" stroke="#4A6FA5" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
-<path d="M714.5,100 L714.5,362" fill="none" stroke="#7497C4" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
-<path d="M823.0,100 L823.0,118 L639.5,118 L639.5,432" fill="none" stroke="#7497C4" stroke-width="1.2" stroke-dasharray="4 4"/>
-<path d="M900.0,100 L900.0,118 L789.5,118 L789.5,432" fill="none" stroke="#7497C4" stroke-width="1.2" stroke-dasharray="4 4"/>
+<path d="M209.0,184 C209.0,206 353.5,204 353.5,226" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
+<path d="M353.5,254 C353.5,276 588.0,274 588.0,296" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
+<path d="M588.0,324 C588.0,346 732.5,344 732.5,366" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
+<path d="M732.5,394 C732.5,416 657.5,414 657.5,436" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
+<path d="M732.5,394 C732.5,416 807.5,414 807.5,436" fill="none" stroke="#B3BCCB" stroke-width="1.5"/>
+<rect x="147.0" y="156" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
+<rect x="147.0" y="156" width="124" height="4" rx="1.5" fill="#1B2B4B"/>
+<text x="209.0" y="176" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >CSDL_NoiBo</text>
+<rect x="291.5" y="226" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
+<rect x="291.5" y="226" width="124" height="4" rx="1.5" fill="#2F4A7D"/>
+<text x="353.5" y="246" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >CongTyA</text>
+<rect x="526.0" y="296" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
+<rect x="526.0" y="296" width="124" height="4" rx="1.5" fill="#4A6FA5"/>
+<text x="588.0" y="316" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >phong_KeToan</text>
+<rect x="670.5" y="366" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
+<rect x="670.5" y="366" width="124" height="4" rx="1.5" fill="#7497C4"/>
+<text x="732.5" y="386" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >nhom_thue</text>
+<rect x="595.5" y="436" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
+<rect x="595.5" y="436" width="124" height="4" rx="1.5" fill="#A5BEDB"/>
+<text x="657.5" y="456" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >An</text>
+<rect x="745.5" y="436" width="124" height="28" rx="3" fill="#fff" stroke="#9AA6BA" stroke-width="1.4"/>
+<rect x="745.5" y="436" width="124" height="4" rx="1.5" fill="#A5BEDB"/>
+<text x="807.5" y="456" font-size="12.5" fill="#17202E" font-weight="500" text-anchor="middle" >Binh</text>
+<path d="M209.0,100 L209.0,152" fill="none" stroke="#1B2B4B" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
+<path d="M353.5,100 L353.5,222" fill="none" stroke="#2F4A7D" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
+<path d="M588.0,100 L588.0,292" fill="none" stroke="#4A6FA5" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
+<path d="M732.5,100 L732.5,362" fill="none" stroke="#7497C4" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
+<path d="M841.0,100 L841.0,118 L657.5,118 L657.5,432" fill="none" stroke="#7497C4" stroke-width="1.2" stroke-dasharray="4 4"/>
+<path d="M918.0,100 L918.0,118 L807.5,118 L807.5,432" fill="none" stroke="#7497C4" stroke-width="1.2" stroke-dasharray="4 4"/>
 </svg>

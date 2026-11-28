@@ -43,7 +43,7 @@ Hình dưới cho thấy một đoạn JSON của mẫu Document biến thành c
 
 ### Chủ thể và đối tượng
 
-Chủ thể là người dùng (An, Bình, Chi, Dũng). Đối tượng là thứ họ muốn truy cập (báo cáo, bảng lương). Bài báo giả định cả hai đều nằm trong chính cơ sở dữ liệu NoSQL, nên trên cùng một cây bạn sẽ thấy một nhánh chứa người dùng và một nhánh chứa tệp. Chấm xanh dương bên phải nút là nhánh chủ thể, chấm cam là nhánh đối tượng.
+Chủ thể là người dùng (An, Bình, Chi, Dũng). Đối tượng là thứ họ muốn truy cập (báo cáo, bảng lương). Bài báo giả định cả hai đều nằm trong chính cơ sở dữ liệu NoSQL, nên trên cùng một cây bạn sẽ thấy phòng ban chứa người dùng (`phong_*`) và bộ phận chứa tệp (`bophan_*`) nằm cạnh nhau dưới cùng một collection công ty. Chấm xanh dương bên phải nút là phía chủ thể, chấm cam là phía đối tượng.
 
 ### Luật và quyền kế thừa
 
@@ -63,7 +63,7 @@ Bấm một trong năm mẫu: Document, Key-value, Wide-column, Graph và Federa
 
 Bên dưới bạn thấy:
 
-- Hệ thống nhận ra loại nào, kèm các căn cứ. Ví dụ Document được nhận ra vì collection `nhanvien` chứa một mảng đối tượng.
+- Hệ thống nhận ra loại nào, kèm các căn cứ. Ví dụ Document được nhận ra vì collection `CongTyA` chứa một mảng đối tượng (mỗi phòng ban hoặc bộ phận là một document).
 - Đoạn mã thật trong `detect.ts` đưa ra kết luận, dòng đó được tô vàng.
 - Bảng chọn vùng chứa chủ thể và vùng chứa đối tượng. Mẫu có sẵn đã chọn đúng, bạn chỉ cần đổi khi muốn thử.
 
@@ -132,7 +132,7 @@ Bài chỉ có luật cho phép, nên không có xung đột giữa luật cấm
 
 **Dữ liệu theo người dùng.** Chọn một người dùng và một hành động. Bạn thấy cùng một CSDL nhưng phần không có quyền bị che bằng dấu chấm. Chọn Chi trong mẫu Document với hành động đọc: hai tệp Hà Nội hiện ra, báo cáo HCM và bảng lương bị che vì không có luật cho phép nào phủ.
 
-**So sánh và truy vấn ngược.** Bảng bên trái là phân quyền mức database như phần lớn NoSQL làm hiện nay (ai có vai trò thì thấy hết). Bảng bên phải là kết quả khi dùng luật tuple trên cùng dữ liệu. Ở mẫu Document, mức database cho phép 16 trên 16 cặp, luật tuple chỉ cho 5 (khi hành động là đọc). Phần dưới trả lời câu "ai được truy cập nút này", việc mà bài nói là khó làm trên NoSQL gốc.
+**So sánh và truy vấn ngược.** Hai cây giống hệt nhau đặt cạnh nhau (hoặc chồng lên nhau trên màn hẹp). Cây trên là phân quyền mức database như phần lớn NoSQL làm hiện nay: ai có vai trò thì thấy hết, nên mọi nút đều lục đậm. Cây dưới là kết quả khi dùng luật tuple trên cùng dữ liệu. Chọn một chủ thể và một hành động: lá được cấp có màu lục, lá chưa được cấp màu xám. Nút giữa lấy màu từ các lá bên dưới: lục đậm là được hết, lục nhạt là được một phần, xám là không được lá nào. Bấm vào bất kỳ nút nào trên cây để hỏi "ai được truy cập nút này", câu mà bài nói là khó làm trên NoSQL gốc. Danh sách chia ba nhóm: được hết, một phần, chưa được cấp.
 
 **An toàn và nhật ký.** Ô trên cùng quét chuỗi nguy hiểm như `$where` và hàm JavaScript, theo mục 4.2 của bài. Có bốn ví dụ bấm sẵn. Bảng dưới là nhật ký mọi lượt bạn đã kiểm tra ở bước 5, tải về được dạng JSON.
 
@@ -141,7 +141,7 @@ Bài chỉ có luật cho phép, nên không có xung đột giữa luật cấm
 Dùng mẫu Document, bấm theo thứ tự này. Mỗi bước ghi kết quả bạn sẽ thấy.
 
 1. **Nạp dữ liệu.** Chọn Document. Nói: hệ thống nhận ra document vì collection chứa mảng đối tượng, và chỉ ra dòng mã quyết định.
-2. **Cây.** Chuyển sang "Cây hoặc đồ thị". Chỉ vào các dải tầng: 5 tầng, nhánh `nhanvien` là chủ thể (chấm xanh), nhánh `tailieu` là đối tượng (chấm cam).
+2. **Cây.** Chuyển sang "Cây hoặc đồ thị". Chỉ vào các dải tầng: 5 tầng, tầng 2 là collection `CongTyA` (công ty), tầng 3 là các document phòng ban và bộ phận, tầng 4 là nhóm hoặc chi nhánh, tầng 5 là người dùng hoặc tệp. Phòng ban `phong_*` là phía chủ thể (chấm xanh), bộ phận `bophan_*` là phía đối tượng (chấm cam). Đây là cách ghép của hình 8 trong bài: collection là công ty, document là phòng ban.
 3. **Giải thích.** Chuyển sang "Giải thích cách chia", bấm Bước tiếp khoảng năm lần. Chỉ ô JSON và dòng mã tô vàng cùng nhảy theo.
 4. **Luật có sẵn.** Chuyển sang "Luật phân quyền", bấm luật R2. Hình chỉ còn tô riêng R2. Chỉ vào các nút con tô nhạt: quyền kế thừa.
 5. **Tạo luật mới.** Bấm nút `nhom_tuyendung` ở nhánh chủ thể, rồi nút `chinhanh_HCM` ở nhánh đối tượng. Đọc câu luật rồi bấm "Tạo luật".
@@ -149,7 +149,7 @@ Dùng mẫu Document, bấm theo thứ tự này. Mỗi bước ghi kết quả 
 7. **Kiểm tra, ca chưa được cấp.** Bấm kịch bản "Chi đọc báo cáo HCM". Kết quả: chưa được cấp, vì R2 chỉ phủ chi nhánh Hà Nội và không có luật nào khác phủ.
 8. **Kế thừa.** Bấm kịch bản "Chi (kiểm toán) ghi tệp Hà Nội". Kết quả: được phép nhờ R2 gán ở chi nhánh, kế thừa xuống tận tệp.
 9. **Góc nhìn người dùng.** Vào "Dữ liệu theo người dùng", chọn Chi và hành động đọc. Hai tệp Hà Nội hiện ra, các tệp còn lại bị che.
-10. **So sánh.** Vào "So sánh và truy vấn ngược": mức database cho 16 cặp, luật tuple chỉ cho 5 (6 nếu bạn đã tạo luật mới ở bước 5).
+10. **So sánh.** Vào "So sánh và truy vấn ngược": hai cây cạnh nhau, cây trên xanh hết, cây dưới chỉ xanh ở phần có luật. Bấm một nút để hỏi "ai được truy cập nút này".
 11. **Graph và vai trò.** Quay lại bước 1, chọn Graph. Vào "Kiểm tra quyền", bấm "An đọc báo cáo Q3": được phép nhờ cạnh `can read` từ NhomThue. Bấm "Bình ghi ngân sách 2027 nhờ vai trò trưởng phòng": được phép qua nút vai trò `VaiTro_TruongPhong` (luật G3).
 
 Đổi mẫu sẽ nạp lại luật mẫu của mẫu đó và bỏ luật bạn vừa tạo.
@@ -174,10 +174,10 @@ Nếu hỏi "bị che hay bị cấm?": ở đây "che" nghĩa là chưa có lu�
 Ý chính: phân quyền mức database thường cấp thừa, luật tuple thì chính xác hơn. Và với luật dạng nút, câu hỏi "ai được truy cập tệp này" trả lời được ngay. Bài nói câu này khó trên NoSQL (mục 3.2).
 
 1. Vào "So sánh và truy vấn ngược". Hành động **Đọc**.
-2. Đọc dòng tổng kết: mức database cho phép **16 / 16** cặp, luật tuple chỉ cho **5**, mức database cấp thừa **11**. Chỉ vào hai bảng: bên trái toàn "được", bên phải chỉ vài ô "được". Nói: mô hình "ai có vai trò thì thấy hết" là thực trạng bài nêu ở mục 3.3 và 4.1.
-3. Kéo xuống "Ai được truy cập nút này?". Chọn `baocao_Q3.pdf`: được đọc là An, Bình, Chi, chưa được cấp là Dũng. Chọn `luong_T10.xlsx`: chỉ Dũng được đọc.
-4. Nói cách làm: hệ thống không tra một bảng quyền có sẵn, nó thử từng chủ thể qua cùng hàm kiểm tra quyền.
-5. Tùy chọn: sang "Luật phân quyền", tạo luật cho `nhom_tuyendung` đọc `chinhanh_HCM`, quay lại màn này. Con số tuple tăng lên **6**, và `baocao_HCM_Q3.pdf` có thêm Dũng.
+2. Chọn chủ thể **An**. Đọc dòng tổng kết: mức database cho An **4 / 4** đối tượng, luật tuple chỉ cho **1**, cấp thừa **3**. Chỉ vào hai cây: cây trên xanh hết, cây dưới chỉ `baocao_Q3.pdf` xanh kèm nhãn R1, còn lại xám. Nói: mô hình "ai có vai trò thì thấy hết" là thực trạng bài nêu ở mục 3.3 và 4.1.
+3. Bấm vào `baocao_Q3.pdf` trên cây: được đọc là An, Bình, Chi, chưa được cấp là Dũng. Bấm `luong_T10.xlsx`: chỉ Dũng được đọc. Bấm nút giữa `chinhanh_HN` (của `bophan_TaiChinh`): Chi được hết, An và Bình được một phần (chỉ báo cáo Q3), Dũng chưa được cấp. Nói: nút giữa không có luật riêng, màu của nó là tổng hợp từ các lá.
+4. Nói cách làm: hệ thống không tra một bảng quyền có sẵn. Với mỗi lá dưới nút được hỏi, nó thử từng chủ thể qua cùng hàm kiểm tra quyền rồi gộp kết quả.
+5. Tùy chọn: sang "Luật phân quyền", tạo luật cho `nhom_tuyendung` đọc `chinhanh_HCM`, quay lại màn này. Chọn Dũng: số đối tượng tuple cho phép tăng, và khi bấm `baocao_HCM_Q3.pdf` có thêm Dũng.
 
 ### An toàn và nhật ký (khoảng 2 phút)
 
@@ -218,7 +218,7 @@ Mỗi mẫu là một tệp JSON trong thư mục `samples/`. Cách thêm:
    - collection chứa mảng đối tượng (nhãn lấy từ `_id`): document;
    - giá trị nằm ngay dưới khóa của bảng: key-value;
    - giá trị nằm sau hai tầng khóa lồng nhau: wide-column.
-3. Với cây, điền `subjectRoots` và `objectRoots` là id của các nút chứa chủ thể và đối tượng. Id của một nút là đường dẫn tới nó nối bằng dấu `/`, ví dụ `CongTyA/nhanvien/phong_KeToan`.
+3. Với cây, điền `subjectRoots` và `objectRoots` là id của các nút chứa chủ thể và đối tượng. Id của một nút là đường dẫn tới nó nối bằng dấu `/`, ví dụ `CSDL_NoiBo/CongTyA/phong_KeToan`.
 4. Viết `rules` (với cây, mỗi luật có `database` là id nút gốc) và `scenarios` (mỗi kịch bản có `expect` là `allow` hoặc `not-granted`).
 5. Thêm tệp vào danh sách trong `src/core/samples.ts`.
 6. Chạy `npm test`. Bài kiểm tra tự chạy mọi kịch bản của mọi mẫu và báo lỗi nếu có luật trỏ tới nút không tồn tại hoặc kết quả khác `expect`.

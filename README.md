@@ -57,7 +57,7 @@ Trang tải font từ Google Fonts, nên cần có mạng. Khi mất mạng tran
 | 4 | Luật phân quyền | Bấm nút trên hình để chọn thuộc tính chủ thể và đối tượng. Hệ thống đọc lại thành câu tiếng Việt. Luật hiện lên hình: viền xanh dương là chủ thể, viền cam là đối tượng, nền lục là nút của luật cho phép, nút con kế thừa được tô nhạt. | 3.2.1 đến 3.2.3, Fig. 7 đến 10 |
 | 5 | Kiểm tra quyền | Chọn chủ thể, hành động, đối tượng. Kết quả kèm từng bước giải thích, đường đi tô trên hình và dòng mã quyết định. Có sẵn kịch bản gợi ý cho từng mẫu. | 3.2, 3.3 |
 | thêm | Dữ liệu theo người dùng | Cùng một CSDL, phần không có quyền bị che. | 3.3 |
-| thêm | So sánh và truy vấn ngược | Phân quyền mức database (ai có vai trò thì thấy hết) so với luật tuple trên cùng dữ liệu. Truy vấn "ai được truy cập nút này". | 3.2, 3.3, 4.1 |
+| thêm | So sánh và truy vấn ngược | Hai cây cạnh nhau: phân quyền mức database (ai có vai trò thì thấy hết) và luật tuple trên cùng dữ liệu. Bấm một nút để hỏi "ai được truy cập nút này", nút giữa tổng hợp từ các lá. | 3.2, 3.3, 4.1 |
 | thêm | An toàn và nhật ký | Quét chuỗi nguy hiểm như `$where`. Nhật ký mọi lượt kiểm tra, tải về dạng JSON. | 4.2, 4.6 |
 
 Bài chỉ có luật cho phép. Điều kiện (mục 3.3, 4.7) bài chỉ nêu như khó khăn và hướng cần cân nhắc, không đưa cú pháp, nên demo không có luật điều kiện.
